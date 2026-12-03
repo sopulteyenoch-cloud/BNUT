@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BNUT National" />
+  <title>BNUT — Birifor-Lobi Students Union Ghana | Reels, Chats, Meetings, Market & Jobs</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            card: '#18181d',
+            borderDark: '#27272f',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272f;
+      border-radius: 9999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .reels-snap-container {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .reel-slide {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.05); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 0.25; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); opacity: 0; }
+      35% { transform: translate(-50%, -50%) scale(1.25) rotate(6deg); opacity: 1; }
+      70% { transform: translate(-50%, -50%) scale(0.95) rotate(-3deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.4) rotate(0deg); opacity: 0; }
+    }
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulseRing 3.5s ease-in-out infinite; }
+    .animate-spin-disc { animation: spinDisc 7s linear infinite; }
+    .heart-burst { animation: heartPop 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+    .eq-bar-3 { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
+    .eq-bar-4 { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+
+    .story-ring {
+      background: linear-gradient(135deg, #10b981, #eab308, #ef4444, #8b5cf6);
+      padding: 2.5px;
+    }
+    .story-ring-viewed {
+      background: #3f3f46;
+      padding: 2px;
+    }
+
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-zinc-900/95 border border-zinc-700/80 shadow-2xl backdrop-blur-md text-sm font-medium text-white transition-all max-w-[92vw]">
+    <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="truncate">Action completed</span>
+  </div>
+
+  <!-- Main Responsive App Shell -->
+  <div class="min-h-screen flex flex-col md:flex-row max-w-7xl mx-auto">
+
+    <!-- ========================================================= -->
+    <!-- DESKTOP LEFT SIDEBAR                                      -->
+    <!-- ========================================================= -->
+    <aside class="hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-800/80 bg-surface/95 backdrop-blur-xl px-4 py-5 z-30 overflow-y-auto no-scrollbar">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between px-2 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-amber-500 to-rose-500 flex items-center justify-center shadow-lg shadow-emerald-600/25 font-display font-extrabold text-zinc-950 text-base">
+            BN
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-xl tracking-tight text-white">BNUT</h1>
+            <p class="text-[11px] text-emerald-400 font-semibold">Birifor-Lobi Union GH</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">NATIONAL</span>
+      </div>
+
+      <!-- Desktop Chapter Selector -->
+      <div class="mb-5 px-1">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Active Tertiary Chapter</label>
+        <select id="desktopChapterSelect" onchange="changeActiveChapter(this.value)" class="w-full px-3 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700/80 text-xs font-bold text-white focus:border-emerald-500 focus:outline-none">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="space-y-1 flex-1">
+        <button onclick="switchTab('reels')" data-nav="reels" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>For You / Reels</span>
+        </button>
+
+        <button onclick="switchTab('feed')" data-nav="feed" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+          </svg>
+          <span>Social Feed &amp; Stories</span>
+        </button>
+
+        <button onclick="switchTab('chats')" data-nav="chats" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+          </svg>
+          <span>Group Chats</span>
+          <span id="desktopUnreadBadge" class="ml-auto text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-zinc-950">4</span>
+        </button>
+
+        <button onclick="switchTab('live')" data-nav="live" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Live Meeting Room</span>
+          <span class="ml-auto w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        </button>
+
+        <button onclick="switchTab('meetings')" data-nav="meetings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Meetings &amp; Notices</span>
+        </button>
+
+        <button onclick="switchTab('market')" data-nav="market" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Student Marketplace</span>
+        </button>
+
+        <button onclick="switchTab('jobs')" data-nav="jobs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Jobs &amp; NSS Board</span>
+          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300">NEW</span>
+        </button>
+
+        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Members &amp; Profile</span>
+        </button>
+      </nav>
+
+      <!-- Install + Terms & Developer Attribution Footer -->
+      <div class="space-y-2.5 pt-4 mt-3 border-t border-zinc-800/80">
+        <button onclick="triggerInstallPrompt()" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-zinc-950 text-xs font-extrabold shadow-lg shadow-emerald-600/20 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Install BNUT App</span>
+        </button>
+
+        <div class="p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800/80 space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-300">&copy; 2026 BNUT National</span>
+            <button onclick="openTermsModal()" class="text-emerald-400 hover:underline font-semibold">Terms &amp; Privacy</button>
+          </div>
+          <p class="text-[10px] text-zinc-400 leading-relaxed">
+            It is created by <strong class="text-white">Enoch Digital Solutions (sopultey)</strong> &bull; <a href="tel:0559716934" class="text-cyan-400 font-semibold hover:underline">0559716934</a>
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- MAIN WORKSPACE                                            -->
+    <!-- ========================================================= -->
+    <main class="flex-1 md:pl-64 lg:pl-72 flex flex-col min-h-screen relative">
+
+      <!-- TOP MOBILE HEADER + CHAPTER SWITCHER -->
+      <header id="mobileTopBar" class="md:hidden sticky top-0 z-30 bg-obsidian/95 backdrop-blur-xl border-b border-zinc-800/80 px-3.5 py-2.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 via-amber-500 to-rose-500 flex items-center justify-center font-display font-extrabold text-zinc-950 text-xs">
+              BN
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-base tracking-tight text-white">BNUT</span>
+              <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">GH</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchTab('live')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+              <span>Live</span>
+            </button>
+            <button onclick="openTermsModal()" class="px-2 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-semibold text-zinc-300">
+              Terms
+            </button>
+            <button onclick="triggerInstallPrompt()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-zinc-950 text-[11px] font-extrabold">
+              Install
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Institution Chapter Switcher -->
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold uppercase text-zinc-400 shrink-0">Chapter:</span>
+          <select id="mobileChapterSelect" onchange="changeActiveChapter(this.value)" class="flex-1 px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-white focus:border-emerald-500 focus:outline-none">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: FOR YOU / REELS (TikTok-Style Vertical Feed)      -->
+      <!-- ========================================================= -->
+      <section id="view-reels" class="view-section flex-1 flex flex-col items-center justify-center bg-black relative">
+        <div class="absolute top-3 left-0 right-0 z-20 flex items-center justify-between px-4 max-w-lg mx-auto pointer-events-none">
+          <div class="flex items-center gap-2 pointer-events-auto bg-black/55 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="reelsChapterPill" class="text-xs font-bold text-white">BNUT Reels • All Chapters</span>
+          </div>
+          <button onclick="toggleReelAudio()" class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+            <span id="reelAudioDot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+            <span id="reelAudioLabel">Sound Off</span>
+          </button>
+        </div>
+
+        <div id="reelsContainer" class="reels-snap-container w-full max-w-lg h-[calc(100vh-64px)] md:h-screen overflow-y-scroll no-scrollbar relative bg-zinc-950 md:border-x md:border-zinc-800/80">
+          <!-- Reels injected by JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: SOCIAL FEED & 24H STORIES                         -->
+      <!-- ========================================================= -->
+      <section id="view-feed" class="view-section hidden flex-1 max-w-2xl w-full mx-auto px-3 sm:px-5 pt-4 pb-24 md:pb-10 space-y-5">
+        <!-- 24h Stories Strip -->
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-3.5">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">BNUT 24h Status &amp; Campus Stories</span>
+            <button onclick="openCreateStoryModal()" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">+ Add Status</button>
+          </div>
+          <div id="feedStoriesStrip" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- Stories injected by JS -->
+          </div>
+        </div>
+
+        <!-- Post Composer Card -->
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-4 shadow-xl">
+          <div class="flex gap-3">
+            <div id="composerAvatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-zinc-950 text-sm shrink-0">
+              YO
+            </div>
+            <div class="flex-1 space-y-3">
+              <textarea id="postComposerInput" rows="2" placeholder="Share a campus update, union notice, or BNUT banter... Use #hashtags!" class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none resize-none"></textarea>
+
+              <div id="composerImagePreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-zinc-700/80">
+                <img id="composerImagePreview" src="" alt="Preview" class="w-full max-h-60 object-cover" />
+                <button onclick="clearComposerImage()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center text-xs">✕</button>
+              </div>
+
+              <div id="composerPollBuilder" class="hidden space-y-2 p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-cyan-400">Student Union Poll</span>
+                  <button onclick="toggleComposerPoll()" class="text-xs text-zinc-400 hover:text-white">Remove</button>
+                </div>
+                <input id="pollOpt1" type="text" placeholder="Option 1 (e.g., Saturday General Meeting)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none" />
+                <input id="pollOpt2" type="text" placeholder="Option 2 (e.g., Sunday Virtual Town Hall)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+                <div class="flex items-center gap-1.5">
+                  <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-emerald-400 cursor-pointer">
+                    <span>📷 Photo</span>
+                    <input id="postImageInput" type="file" accept="image/*" class="hidden" onchange="handlePostImageSelect(event)" />
+                  </label>
+                  <button type="button" onclick="toggleComposerPoll()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-cyan-400">
+                    📊 Poll
+                  </button>
+                  <select id="postCategorySelect" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 focus:outline-none">
+                    <option value="Official">Official Union</option>
+                    <option value="Fun" selected>BNUT Fun Hub</option>
+                  </select>
+                </div>
+                <button onclick="publishSocialPost()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-zinc-950 text-xs font-extrabold shadow-lg">
+                  Post
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feed Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setFeedFilter('ALL')" data-feed-filter="ALL" class="feed-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950">All Updates</button>
+          <button onclick="setFeedFilter('Official')" data-feed-filter="Official" class="feed-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Official Union</button>
+          <button onclick="setFeedFilter('Fun')" data-feed-filter="Fun" class="feed-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">BNUT Fun Hub</button>
+          <button onclick="setFeedFilter('FOLLOWING')" data-feed-filter="FOLLOWING" class="feed-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Following</button>
+        </div>
+
+        <!-- Social Posts List -->
+        <div id="socialFeedList" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: WHATSAPP-STYLE GROUP CHATS                        -->
+      <!-- ========================================================= -->
+      <section id="view-chats" class="view-section hidden flex-1 flex h-[calc(100vh-102px)] md:h-screen overflow-hidden">
+        <!-- Left Group List -->
+        <div id="chatSidebarPane" class="w-full md:w-80 lg:w-96 border-r border-zinc-800/80 bg-surface flex flex-col h-full">
+          <div class="p-4 border-b border-zinc-800/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-extrabold text-base text-white">BNUT Group Chats</h2>
+              <button onclick="openNewGroupModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold">
+                + New Group
+              </button>
+            </div>
+
+            <input id="groupSearchInput" type="text" oninput="renderGroupList()" placeholder="Search STU, UENR, KNUST, Fun Hub..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" />
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-950 border border-zinc-800/80">
+              <button onclick="setChatCategory('Official')" id="tabChatOfficial" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950">
+                Official Union
+              </button>
+              <button onclick="setChatCategory('Fun')" id="tabChatFun" class="py-2 rounded-xl text-xs font-bold text-zinc-400">
+                BNUTS Fun Hub 😍
+              </button>
+            </div>
+          </div>
+
+          <div id="groupListContainer" class="flex-1 overflow-y-auto divide-y divide-zinc-800/50 pb-20 md:pb-4"></div>
+        </div>
+
+        <!-- Right Active Chat Room -->
+        <div id="chatConversationPane" class="hidden md:flex flex-1 flex-col bg-obsidian h-full relative">
+          <div class="px-4 py-3 bg-surface/95 backdrop-blur-xl border-b border-zinc-800/80 flex items-center justify-between gap-2 z-10">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="closeMobileChatRoom()" class="md:hidden p-1.5 -ml-1 rounded-xl text-zinc-300 hover:bg-zinc-800">←</button>
+              <div id="activeGroupIcon" class="w-10 h-10 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lg shrink-0">🎓</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 id="activeGroupName" class="font-bold text-sm text-white truncate">BIRIFOR - LOBI STUDENTS UNION STU</h3>
+                  <span id="activeGroupBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">246 MEMBERS</span>
+                </div>
+                <p id="activeGroupMembers" class="text-[11px] text-zinc-400 truncate">JACOB STU BRIFOR, Mr.Ken, Peter S, ~Abena😎 Adepa🥳🥳</p>
+              </div>
+            </div>
+            <button onclick="simulateIncomingMemberMessage()" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-semibold text-cyan-400 shrink-0">
+              + Ping Reply
+            </button>
+          </div>
+
+          <!-- Pinned Union Rule / Group Info Banner -->
+          <div id="pinnedGroupBanner" class="px-4 py-2 bg-amber-500/10 border-b border-amber-500/25 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+            <span id="pinnedGroupRuleText" class="truncate">📌 Rule: Members should not tag this group to their status updates.</span>
+            <span id="pinnedMediaCount" class="text-[10px] font-bold text-amber-300 shrink-0">456 Media</span>
+          </div>
+
+          <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+          <div id="chatTypingIndicator" class="hidden px-4 py-1 text-xs text-emerald-400 font-medium">
+            <span id="typingMemberName">JACOB STU BRIFOR is typing...</span>
+          </div>
+
+          <div id="replyPreviewBanner" class="hidden px-4 py-2 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between">
+            <div class="border-l-2 border-emerald-400 pl-2.5 min-w-0">
+              <p id="replyPreviewSender" class="text-[11px] font-bold text-emerald-400">Replying</p>
+              <p id="replyPreviewText" class="text-xs text-zinc-400 truncate">Preview</p>
+            </div>
+            <button onclick="cancelChatReply()" class="text-zinc-400 hover:text-white p-1">✕</button>
+          </div>
+
+          <div class="p-3 bg-surface border-t border-zinc-800/80 pb-20 md:pb-3">
+            <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2">
+              <label class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-cyan-400 cursor-pointer" title="Send Photo">
+                📷
+                <input type="file" accept="image/*" class="hidden" onchange="sendChatImageMessage(event)" />
+              </label>
+              <button type="button" onclick="sendVoiceNoteSimulation()" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-fuchsia-400" title="Voice Note">🎤</button>
+              <input id="chatMessageInput" type="text" placeholder="Message group..." class="flex-1 px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" />
+              <button type="submit" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: LIVE MEETING ROOM                                 -->
+      <!-- ========================================================= -->
+      <section id="view-live" class="view-section hidden flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-5">
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-4 sm:p-5 space-y-4 shadow-2xl">
+          <!-- Meeting Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> LIVE AUDIO &amp; VIDEO
+                </span>
+                <span id="liveMeetingTimer" class="text-xs font-mono text-zinc-400">00:14:28</span>
+              </div>
+              <h2 id="liveMeetingTitle" class="font-display font-extrabold text-lg sm:text-xl text-white mt-1">BNUT National &amp; STU Chapter General Assembly</h2>
+              <p id="liveMeetingHost" class="text-xs text-zinc-400">Hosted by JACOB STU BRIFOR &amp; National Executive Council</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="copyLiveMeetingLink()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-cyan-400">
+                🔗 Copy Invite Link
+              </button>
+              <button onclick="openStartLiveModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">
+                + Host Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Speaker Grid -->
+          <div id="liveSpeakerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Meeting Controls Bar -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button id="btnLiveMic" onclick="toggleLiveControl('mic')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 text-zinc-950 text-xs font-extrabold transition-all">
+              🎙️ Mic On
+            </button>
+            <button id="btnLiveCam" onclick="toggleLiveControl('cam')" class="px-4 py-2.5 rounded-2xl bg-zinc-800 text-zinc-200 text-xs font-bold transition-all">
+              📹 Camera Off
+            </button>
+            <button id="btnLiveScreen" onclick="toggleLiveControl('screen')" class="px-4 py-2.5 rounded-2xl bg-zinc-800 text-zinc-200 text-xs font-bold transition-all">
+              🖥️ Share Screen
+            </button>
+            <button id="btnLiveHand" onclick="toggleLiveControl('hand')" class="px-4 py-2.5 rounded-2xl bg-zinc-800 text-amber-300 text-xs font-bold transition-all">
+              ✋ Raise Hand
+            </button>
+          </div>
+
+          <!-- Live Meeting Side Chat -->
+          <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-3.5 space-y-3">
+            <p class="text-xs font-bold text-zinc-300">Live Assembly Chat &amp; Motions</p>
+            <div id="liveChatMessages" class="max-h-44 overflow-y-auto space-y-2 text-xs"></div>
+            <form onsubmit="sendLiveChatMessage(event)" class="flex gap-2">
+              <input id="liveChatInput" type="text" placeholder="Type a contribution or point of order..." class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: ANNOUNCEMENTS & GENERAL MEETING DATES             -->
+      <!-- ========================================================= -->
+      <section id="view-meetings" class="view-section hidden flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-white">Announcements &amp; General Meetings</h2>
+            <p id="meetingsSubtitle" class="text-xs text-zinc-400">Official circulars &amp; general assembly dates across Ghana chapters</p>
+          </div>
+          <button onclick="openScheduleMeetingModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 text-xs font-extrabold shadow-lg">
+            + Post Notice / Meeting Date
+          </button>
+        </div>
+
+        <div id="meetingsListContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: STUDENT MARKETPLACE (GHS)                         -->
+      <!-- ========================================================= -->
+      <section id="view-market" class="view-section hidden flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-white">BNUT Student Marketplace (GH₵)</h2>
+            <p class="text-xs text-zinc-400">Buy, sell &amp; swap laptops, handouts, hostel slots, and services safely</p>
+          </div>
+          <button onclick="openPostMarketModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-zinc-950 text-xs font-extrabold shadow-lg">
+            + Sell Item / Service
+          </button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setMarketCategory('ALL')" data-mkt="ALL" class="mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950">All Items</button>
+          <button onclick="setMarketCategory('Electronics')" data-mkt="Electronics" class="mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Electronics</button>
+          <button onclick="setMarketCategory('Books & Handouts')" data-mkt="Books & Handouts" class="mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Books &amp; Handouts</button>
+          <button onclick="setMarketCategory('Hostel & Roommates')" data-mkt="Hostel & Roommates" class="mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Hostels</button>
+          <button onclick="setMarketCategory('Fashion & Services')" data-mkt="Fashion & Services" class="mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Fashion &amp; Services</button>
+        </div>
+
+        <div id="marketGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 7: JOBS, INTERNSHIPS & NSS BOARD                     -->
+      <!-- ========================================================= -->
+      <section id="view-jobs" class="view-section hidden flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-extrabold text-xl text-white">BNUT Jobs, Internships &amp; NSS Board</h2>
+              <span class="px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-[10px] font-bold">CAREER HUB</span>
+            </div>
+            <p class="text-xs text-zinc-400">Verified National Service placements, campus internships, graduate roles &amp; remote gigs</p>
+          </div>
+          <button onclick="openPostJobModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white text-xs font-extrabold shadow-lg">
+            + Post Job / Internship
+          </button>
+        </div>
+
+        <!-- Job Type Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setJobFilter('ALL')" data-job="ALL" class="job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950">All Opportunities</button>
+          <button onclick="setJobFilter('Internship')" data-job="Internship" class="job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Internships</button>
+          <button onclick="setJobFilter('National Service (NSS)')" data-job="National Service (NSS)" class="job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">National Service (NSS)</button>
+          <button onclick="setJobFilter('Graduate Role')" data-job="Graduate Role" class="job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Graduate Roles</button>
+          <button onclick="setJobFilter('Part-Time / Remote')" data-job="Part-Time / Remote" class="job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Part-Time / Remote</button>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div id="jobsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 8: CHAPTER MEMBERS DIRECTORY, PROFILE & LEGAL        -->
+      <!-- ========================================================= -->
+      <section id="view-profile" class="view-section hidden flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-24 md:pb-12 space-y-6">
+        <!-- User Profile & Following Stats Card -->
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div id="profileMainAvatar" class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-emerald-400 via-amber-400 to-rose-500 flex items-center justify-center font-display font-extrabold text-zinc-950 text-2xl shadow-xl">
+                YO
+              </div>
+              <div>
+                <h2 id="profileDisplayName" class="font-display font-extrabold text-xl text-white">You (BNUT Member)</h2>
+                <p id="profileDisplayHandle" class="text-xs text-emerald-400 font-semibold">@bnut_member • STU Chapter</p>
+                <p id="profileDisplayBio" class="text-xs text-zinc-300 mt-1">Proud member of Birifor-Lobi Students Union Ghana.</p>
+              </div>
+            </div>
+            <button onclick="openTermsModal()" class="px-4 py-2 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-amber-300 self-start">
+              📜 Terms &amp; Union Rules
+            </button>
+          </div>
+
+          <!-- Follower / Following / Chapter Counters -->
+          <div class="grid grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+              <p id="statFollowingCount" class="font-display font-extrabold text-lg text-emerald-400">3</p>
+              <p class="text-[10px] text-zinc-400">Following</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+              <p id="statFollowersCount" class="font-display font-extrabold text-lg text-cyan-400">48</p>
+              <p class="text-[10px] text-zinc-400">Followers</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+              <p class="font-display font-extrabold text-lg text-amber-400">10</p>
+              <p class="text-[10px] text-zinc-400">GH Chapters</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-center">
+              <p class="font-display font-extrabold text-lg text-fuchsia-400">408+</p>
+              <p class="text-[10px] text-zinc-400">Union Members</p>
+            </div>
+          </div>
+
+          <!-- Edit Profile Form -->
+          <form onsubmit="saveUserProfile(event)" class="space-y-3 pt-3 border-t border-zinc-800/80">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Edit Your BNUT Profile</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="editNameInput" type="text" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+              <input id="editHandleInput" type="text" placeholder="@handle" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <input id="editBioInput" type="text" placeholder="Department, Level & Campus Bio" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            <div class="flex items-center justify-between pt-1">
+              <button type="button" onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-400 hover:text-rose-300">
+                Reset App Data
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold">
+                Save Profile
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Chapter Members Directory with Follow / Following Buttons -->
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-extrabold text-base text-white">Chapter Members &amp; Executives Directory</h3>
+              <p class="text-xs text-zinc-400">Follow fellow students, executives, and alumni across Ghana chapters</p>
+            </div>
+            <span id="directoryChapterBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">All Chapters</span>
+          </div>
+
+          <div id="membersDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Official Copyright, Terms & Developer Attribution Footer Card -->
+        <footer class="bg-surface border border-zinc-800/80 rounded-3xl p-5 text-center space-y-2.5">
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-emerald-400">
+            <button onclick="openTermsModal()" class="hover:underline">Terms of Use</button>
+            <span class="text-zinc-600">&bull;</span>
+            <button onclick="openTermsModal()" class="hover:underline">Privacy Policy</button>
+            <span class="text-zinc-600">&bull;</span>
+            <button onclick="openTermsModal()" class="hover:underline">Union Constitution &amp; Rules</button>
+          </div>
+          <p class="text-xs text-zinc-300 font-semibold">
+            &copy; 2026 BNUT — Birifor-Lobi Students Union Ghana. All Rights Reserved.
+          </p>
+          <p class="text-xs text-zinc-400">
+            It is created by <strong class="text-white">Enoch Digital Solutions (sopultey)</strong> &bull; <a href="tel:0559716934" class="text-cyan-400 font-bold hover:underline">0559716934</a>
+          </p>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR (6 Compact Tabs)             -->
+    <!-- ========================================================= -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-zinc-800/90 px-1 py-1.5 pb-safe">
+      <div class="grid grid-cols-6 gap-0.5">
+        <button onclick="switchTab('reels')" data-nav="reels" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span class="text-sm">🎬</span>
+          <span class="text-[9px] font-bold">Reels</span>
+        </button>
+
+        <button onclick="switchTab('feed')" data-nav="feed" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span class="text-sm">📰</span>
+          <span class="text-[9px] font-bold">Feed</span>
+        </button>
+
+        <button onclick="switchTab('chats')" data-nav="chats" class="nav-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span id="mobileUnreadBadge" class="absolute top-0.5 right-2 w-3.5 h-3.5 rounded-full bg-emerald-500 text-zinc-950 text-[8px] font-extrabold flex items-center justify-center">4</span>
+          <span class="text-sm">💬</span>
+          <span class="text-[9px] font-bold">Chats</span>
+        </button>
+
+        <button onclick="switchTab('meetings')" data-nav="meetings" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span class="text-sm">📅</span>
+          <span class="text-[9px] font-bold">Meetings</span>
+        </button>
+
+        <button onclick="switchTab('market')" data-nav="market" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span class="text-sm">🛍️</span>
+          <span class="text-[9px] font-bold">Market</span>
+        </button>
+
+        <button onclick="switchTab('jobs')" data-nav="jobs" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400">
+          <span class="text-sm">💼</span>
+          <span class="text-[9px] font-bold">Jobs</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ========================================================= -->
+
+  <!-- 1. Reel Comments & Share Drawer -->
+  <div id="reelDrawerModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-t-3xl md:rounded-3xl p-5 space-y-4 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 id="reelDrawerTitle" class="font-display font-bold text-base text-white">Comments &amp; Share</h3>
+        <button onclick="closeReelDrawer()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 space-y-2">
+        <p class="text-[11px] font-bold uppercase text-emerald-400">Share Reel to BNUT Group</p>
+        <div id="reelShareGroupsList" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="reelCommentsList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+      <form onsubmit="submitReelComment(event)" class="flex items-center gap-2 pt-2 border-t border-zinc-800">
+        <input id="reelCommentInput" type="text" placeholder="Add a comment..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Create New Group Modal -->
+  <div id="newGroupModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">Create BNUT Chapter Group</h3>
+        <button onclick="closeNewGroupModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="createNewGroup(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="newGroupCategory" value="Official" checked class="peer hidden" />
+            <div class="py-2 rounded-xl border border-zinc-800 bg-zinc-900 peer-checked:border-emerald-500 text-center text-xs font-bold">🏢 Official Union</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="newGroupCategory" value="Fun" class="peer hidden" />
+            <div class="py-2 rounded-xl border border-zinc-800 bg-zinc-900 peer-checked:border-fuchsia-500 text-center text-xs font-bold">😍 Fun Hub</div>
+          </label>
+        </div>
+        <input id="newGroupName" type="text" required placeholder="Group Name (e.g., BNUT KNUST Chapter)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <input id="newGroupDesc" type="text" placeholder="Group purpose or pinned rules" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 text-zinc-950 font-extrabold text-sm">Create Group</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Story Viewer & Creator -->
+  <div id="storyViewerModal" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4">
+    <div id="storyViewerCard" class="w-full max-w-sm h-[78vh] rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-emerald-700 via-teal-900 to-zinc-950 border border-white/15">
+      <div class="flex items-center justify-between">
+        <div>
+          <p id="storyViewerAuthor" class="text-xs font-bold text-white">Author</p>
+          <p id="storyViewerTime" class="text-[10px] text-white/75">Time</p>
+        </div>
+        <button onclick="closeStoryViewer()" class="w-8 h-8 rounded-full bg-black/40 text-white">✕</button>
+      </div>
+      <p id="storyViewerText" class="font-display font-extrabold text-2xl text-white text-center my-auto leading-snug"></p>
+      <form onsubmit="replyToStory(event)" class="flex gap-2">
+        <input id="storyReplyInput" type="text" placeholder="Reply to status..." class="flex-1 px-4 py-2.5 rounded-full bg-black/45 border border-white/20 text-xs text-white" />
+        <button type="submit" class="px-4 py-2.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="createStoryModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">Post 24h Campus Status</h3>
+        <button onclick="closeCreateStoryModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="publishNewStory(event)" class="space-y-3">
+        <textarea id="newStoryText" rows="3" required placeholder="Share a 24h status update (Remember: do not tag Official Union platform)..." class="w-full px-3.5 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-sm text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 text-zinc-950 font-extrabold text-sm">Publish Status</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Schedule General Meeting / Announcement Modal -->
+  <div id="scheduleMeetingModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">Post Notice or Meeting Date</h3>
+        <button onclick="closeScheduleMeetingModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="createMeetingAnnouncement(event)" class="space-y-3">
+        <select id="meetingChapterInput" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-white"></select>
+        <input id="meetingTitleInput" type="text" required placeholder="Meeting / Circular Title" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="meetingDateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          <input id="meetingTimeInput" type="time" required value="16:00" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+        </div>
+        <input id="meetingVenueInput" type="text" required placeholder="Venue (e.g., STU Auditorium or BNUT Live Room)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <textarea id="meetingAgendaInput" rows="2" required placeholder="Agenda / Announcement Details..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-amber-500 text-zinc-950 font-extrabold text-sm">Publish Notice</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Post Marketplace Item Modal -->
+  <div id="postMarketModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">List Item on BNUT Market</h3>
+        <button onclick="closePostMarketModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="createMarketListing(event)" class="space-y-3">
+        <select id="marketChapterInput" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-white"></select>
+        <select id="marketCatInput" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+          <option value="Electronics">Electronics</option>
+          <option value="Books & Handouts">Books &amp; Handouts</option>
+          <option value="Hostel & Roommates">Hostel &amp; Roommates</option>
+          <option value="Fashion & Services">Fashion &amp; Services</option>
+        </select>
+        <input id="marketTitleInput" type="text" required placeholder="Item Title (e.g., HP Core i5 Laptop)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="marketPriceInput" type="number" required placeholder="Price in GH₵" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+          <input id="marketPhoneInput" type="tel" required placeholder="WhatsApp (055...)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-cyan-400 text-zinc-950 font-extrabold text-sm">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Post Job / Internship / NSS Modal -->
+  <div id="postJobModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">Post Job, Internship or NSS Slot</h3>
+        <button onclick="closePostJobModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="createJobListing(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="jobChapterInput" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-white"></select>
+          <select id="jobTypeInput" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+            <option value="Internship">Internship</option>
+            <option value="National Service (NSS)">National Service (NSS)</option>
+            <option value="Graduate Role">Graduate Role</option>
+            <option value="Part-Time / Remote">Part-Time / Remote</option>
+          </select>
+        </div>
+        <input id="jobTitleInput" type="text" required placeholder="Role Title (e.g., Junior Web Developer / NSS)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <input id="jobCompanyInput" type="text" required placeholder="Organization / Company Name" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="jobStipendInput" type="text" required placeholder="Stipend (e.g., GH₵ 1,500/mo)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          <input id="jobDeadlineInput" type="text" required placeholder="Deadline (e.g., 20 Dec 2026)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+        </div>
+        <textarea id="jobDescInput" rows="2" required placeholder="Requirements & how BNUT students should apply..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white font-extrabold text-sm">Publish Opportunity</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Quick Job Application Modal -->
+  <div id="applyJobModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="applyJobTitle" class="font-display font-extrabold text-base text-white">Apply for Role</h3>
+          <p id="applyJobCompany" class="text-xs text-violet-400">Company</p>
+        </div>
+        <button onclick="closeApplyJobModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="submitJobApplication(event)" class="space-y-3">
+        <input id="applicantInstitutionInput" type="text" required placeholder="Your Institution & Level (e.g., STU - HND Level 300)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+        <input id="applicantPhoneInput" type="tel" required placeholder="Your Active Phone / WhatsApp Number" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+        <textarea id="applicantNoteInput" rows="3" required placeholder="Short pitch: skills, course of study, and availability..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 text-zinc-950 font-extrabold text-sm">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Host New Live Meeting Modal -->
+  <div id="startLiveModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-white">Start Live Chapter Meeting</h3>
+        <button onclick="closeStartLiveModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400">✕</button>
+      </div>
+      <form onsubmit="launchNewLiveMeeting(event)" class="space-y-3">
+        <input id="newLiveTitleInput" type="text" required placeholder="Session Topic (e.g., STU Fresher Orientation Live)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white" />
+        <button type="submit" class="w-full py-3 rounded-2xl bg-rose-600 text-white font-extrabold text-sm">Go Live Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Terms of Use, Privacy Policy & Developer Attribution Modal -->
+  <div id="termsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-surface border border-zinc-800 rounded-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-white">BNUT Terms of Use, Privacy &amp; Union Rules</h3>
+          <p class="text-xs text-emerald-400">Birifor-Lobi Students Union Ghana (All Tertiary Chapters)</p>
+        </div>
+        <button onclick="closeTermsModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs text-zinc-300 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-1">
+          <p class="font-bold text-amber-300">1. Official Union Platform Rules</p>
+          <p>All members across STU, UENR, KNUST, UG, UCC, UEW, UDS, CKT-UTAS, and TaTU must uphold mutual respect. Members must <strong>not</strong> tag official union platforms to personal status updates. General banter and memes belong exclusively in <strong>BNUTS FUN HUB 😍</strong>.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-1">
+          <p class="font-bold text-cyan-300">2. Student Marketplace &amp; Jobs Board Disclaimer</p>
+          <p>Listings in the BNUT Student Marketplace (GH₵) and Jobs/NSS Board are posted by verified chapter members and partner recruiters. Always meet in safe, public campus locations when inspecting items and never pay fees to apply for NSS or internship placements.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-1">
+          <p class="font-bold text-emerald-300">3. Privacy Policy &amp; Local Storage</p>
+          <p>This Progressive Web App stores your session preferences, followed members, saved posts, and draft messages locally on your device (<code class="text-cyan-300">localStorage</code>) without third-party ad tracking.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 to-zinc-900 border border-emerald-500/30 text-center space-y-1">
+          <p class="font-bold text-white">&copy; 2026 BNUT — Birifor-Lobi Students Union Ghana. All Rights Reserved.</p>
+          <p class="text-zinc-300">
+            It is created by <strong class="text-emerald-300">Enoch Digital Solutions (sopultey)</strong> &bull; <a href="tel:0559716934" class="text-cyan-300 font-bold underline">0559716934</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button onclick="closeTermsModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs">I Agree &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & DATA                       -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 1. INLINE PWA MANIFEST & SERVICE WORKER
+    // -----------------------------------------------------------
+    (function initPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#g)"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="185" fill="#09090b">BNUT</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'BNUT — Birifor-Lobi Students Union Ghana',
+          short_name: 'BNUT',
+          description: 'Official Union Platform, Fun Hub, Live Meetings, Marketplace & Jobs across Ghana Tertiary Institutions',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#09090b',
+          theme_color: '#09090b',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function triggerInstallPrompt() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+      } else {
+        showToast('iPhone: Tap Share → Add to Home Screen. Android: Tap Menu (⋮) → Install App.', 'bg-emerald-400');
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 2. GHANA TERTIARY CHAPTERS & SEED DATA
+    // -----------------------------------------------------------
+    const GHANA_CHAPTERS = [
+      { id: 'ALL', name: 'All Chapters (National GH)' },
+      { id: 'STU', name: 'STU — Sunyani Technical University' },
+      { id: 'UENR', name: 'UENR — Univ. of Energy & Natural Resources' },
+      { id: 'KNUST', name: 'KNUST — Kumasi' },
+      { id: 'UG', name: 'UG — University of Ghana, Legon' },
+      { id: 'UCC', name: 'UCC — University of Cape Coast' },
+      { id: 'UEW', name: 'UEW — Univ. of Education, Winneba' },
+      { id: 'UDS', name: 'UDS — Univ. for Development Studies' },
+      { id: 'CKT-UTAS', name: 'CKT-UTAS — Navrongo' },
+      { id: 'TaTU', name: 'TaTU — Tamale Technical University' }
+    ];
+
+    const STORAGE_KEY = 'bnut_national_v3';
+
+    const defaultState = {
+      activeTab: 'reels',
+      activeChapter: 'ALL',
+      feedFilter: 'ALL',
+      chatCategory: 'Official',
+      activeGroupId: 'grp-stu-official',
+      marketCategory: 'ALL',
+      jobFilter: 'ALL',
+      user: {
+        name: 'You (BNUT Member)',
+        handle: '@bnut_member',
+        bio: 'Proud member of Birifor-Lobi Students Union Ghana.',
+        initials: 'YO',
+        followersCount: 48
+      },
+      followedHandles: ['@jacob_stu', '@phd_canada', '@abena_adepa'],
+      membersDirectory: [
+        { name: 'JACOB STU BRIFOR', handle: '@jacob_stu', chapter: 'STU', role: 'STU Chapter President', initials: 'JS' },
+        { name: '~PhD Minded At 🇨🇦🇨🇦🇨🇦', handle: '@phd_canada', chapter: 'STU', role: 'Fun Hub Admin & Alumni', initials: 'PM' },
+        { name: '~Abena😎 Adepa🥳🥳', handle: '@abena_adepa', chapter: 'STU', role: 'Women’s Commissioner', initials: 'AA' },
+        { name: 'Mr.Ken', handle: '@mr_ken', chapter: 'STU', role: 'Academic Board Lead', initials: 'MK' },
+        { name: 'Peter S', handle: '@peter_s', chapter: 'UENR', role: 'UENR Chapter Coordinator', initials: 'PS' },
+        { name: 'peterkabbah23', handle: '@peterkabbah23', chapter: 'KNUST', role: 'KNUST Organizing Sec.', initials: 'PK' },
+        { name: '~Raymond', handle: '@raymond_gh', chapter: 'UG', role: 'UG Legon Chapter Rep', initials: 'RY' },
+        { name: 'Amos Kador, DVM', handle: '@amos_dvm', chapter: 'UDS', role: 'UDS Alumni Patron', initials: 'AK' },
+        { name: 'Benart Stu', handle: '@benart_stu', chapter: 'STU', role: 'Welfare Committee', initials: 'BS' },
+        { name: 'Credible', handle: '@credible_gh', chapter: 'CKT-UTAS', role: 'CKT-UTAS Chapter Lead', initials: 'CR' }
+      ],
+      reels: [
+        {
+          id: 'reel-1',
+          chapter: 'STU',
+          author: 'JACOB STU BRIFOR',
+          handle: '@jacob_stu',
+          badge: 'STU OFFICIAL',
+          caption: 'Welcome to the upgraded BNUT National App! Every tertiary chapter from STU to KNUST, UG, UDS & CKT-UTAS is now connected. 🎓🇬🇭 #BNUTNational #STU',
+          audioTitle: 'Birifor Cultural Rhythm • Studio Mix',
+          freq: 220,
+          gradient: 'from-emerald-950 via-teal-900 to-zinc-950',
+          likes: 184,
+          liked: false,
+          comments: [
+            { author: '~Abena😎 Adepa🥳🥳', text: 'STU chapter is ready! Big up to Enoch Digital Solutions.' },
+            { author: 'Mr.Ken', text: 'Clean interface for all our union circulars.' }
+          ]
+        },
+        {
+          id: 'reel-2',
+          chapter: 'ALL',
+          author: '~PhD Minded At 🇨🇦🇨🇦🇨🇦',
+          handle: '@phd_canada',
+          badge: 'BNUTS FUN HUB 😍',
+          caption: 'When exams end and BNUTS FUN HUB 😍 decides it is time for cultural night & weekend banter 😂🔥 #BNUTFunHub #CampusVibes',
+          audioTitle: 'Ghanaian Highlife & Afro Groove • 114 BPM',
+          freq: 261.63,
+          gradient: 'from-fuchsia-950 via-purple-900 to-zinc-950',
+          likes: 312,
+          liked: true,
+          comments: [
+            { author: '~Raymond', text: 'Fun Hub never disappoints!' },
+            { author: 'Benart Stu', text: 'Count me in for Saturday!' }
+          ]
+        },
+        {
+          id: 'reel-3',
+          chapter: 'KNUST',
+          author: 'peterkabbah23',
+          handle: '@peterkabbah23',
+          badge: 'KNUST & UENR',
+          caption: 'National Service & Internship opportunities are now live in the BNUT Jobs tab! Check deadlines early 💼🚀 #BNUTJobs #NSSGhana',
+          audioTitle: 'Campus Hustle Synth Pulse • Live',
+          freq: 196.0,
+          gradient: 'from-cyan-950 via-blue-900 to-zinc-950',
+          likes: 149,
+          liked: false,
+          comments: []
+        }
+      ],
+      posts: [
+        {
+          id: 'post-1',
+          chapter: 'STU',
+          author: 'JACOB STU BRIFOR',
+          handle: '@jacob_stu',
+          initials: 'JS',
+          avatarGrad: 'from-emerald-400 to-teal-500',
+          category: 'Official',
+          time: '20m ago',
+          content: 'OFFICIAL NOTICE (STU CHAPTER): Reminder of our Union Platform Rule — Members should not tag the Official Union group to personal status updates. Keep all official notices clean and verified. #BNUTRules #STU',
+          image: null,
+          poll: null,
+          likes: 54,
+          liked: false,
+          reposts: 14,
+          reposted: false,
+          replies: [
+            { author: 'Peter S', text: 'Well noted President!' }
+          ]
+        },
+        {
+          id: 'post-2',
+          chapter: 'ALL',
+          author: '~Abena😎 Adepa🥳🥳',
+          handle: '@abena_adepa',
+          initials: 'AA',
+          avatarGrad: 'from-fuchsia-500 to-amber-500',
+          category: 'Fun',
+          time: '1h ago',
+          content: 'BNUT National Inter-Campus Hangout & Cultural Showcase! Which host city gets your vote for next month? 😍🇬🇭 #BNUTFunHub #GhanaStudents',
+          image: null,
+          poll: {
+            opt1: 'Sunyani (STU / UENR Host)',
+            votes1: 42,
+            opt2: 'Kumasi (KNUST Host)',
+            votes2: 37,
+            userChoice: null
+          },
+          likes: 89,
+          liked: true,
+          reposts: 19,
+          reposted: false,
+          replies: []
+        }
+      ],
+      groups: [
+        {
+          id: 'grp-stu-official',
+          chapter: 'STU',
+          name: 'BIRIFOR - LOBI STUDENTS UNION STU',
+          category: 'Official',
+          icon: '🎓',
+          memberCount: 246,
+          mediaCount: 456,
+          rule: 'Rules Governing the Official Union Platform: 1. Members should not tag this group to their status updates.',
+          members: 'JACOB STU BRIFOR, Mr.Ken, Peter S, peterkabbah23, ~Abena😎 Adepa🥳🥳 & 240 more',
+          unread: 2,
+          messages: [
+            { id: 'm1', sender: 'JACOB STU BRIFOR', initials: 'JS', mine: false, time: '08:30 AM', text: 'Good morning colleagues. Please observe Rule 1: Do not tag this official union platform to your status updates.', replyTo: null, type: 'text' },
+            { id: 'm2', sender: '~Abena😎 Adepa🥳🥳', initials: 'AA', mine: false, time: '08:35 AM', text: 'Noted! Also check the Meetings tab for our upcoming STU General Assembly date.', replyTo: null, type: 'text' }
+          ]
+        },
+        {
+          id: 'grp-fun-hub',
+          chapter: 'ALL',
+          name: 'BNUTS FUN HUB 😍',
+          category: 'Fun',
+          icon: '😍',
+          memberCount: 162,
+          mediaCount: 96,
+          rule: 'BNUTS FUN HUB 😍 — 162 Members • Jokes, music, sports & campus vibes!',
+          members: '~PhD Minded At 🇨🇦🇨🇦🇨🇦, ~Raymond, Credible, Amos Kador, DVM, Benart Stu & 156 more',
+          unread: 2,
+          messages: [
+            { id: 'f1', sender: '~PhD Minded At 🇨🇦🇨🇦🇨🇦', initials: 'PM', mine: false, time: '05:10 PM', text: 'Greetings from 🇨🇦🇨🇦🇨🇦! How is campus life treating everybody this week? 😂🔥', replyTo: null, type: 'text' },
+            { id: 'f2', sender: 'Amos Kador, DVM', initials: 'AK', mine: false, time: '05:14 PM', text: 'We are holding strong! Who is ready for tonight’s Live Assembly?', replyTo: null, type: 'text' }
+          ]
+        },
+        {
+          id: 'grp-uenr-knust',
+          chapter: 'KNUST',
+          name: 'BNUT KNUST & UENR Joint Chapter',
+          category: 'Official',
+          icon: '🏛️',
+          memberCount: 118,
+          mediaCount: 140,
+          rule: 'Official coordination for KNUST, UENR, UG, UCC, UEW, UDS & CKT-UTAS.',
+          members: 'Peter S, peterkabbah23, ~Raymond, Credible & 114 others',
+          unread: 0,
+          messages: [
+            { id: 'k1', sender: 'peterkabbah23', initials: 'PK', mine: false, time: 'Yesterday', text: 'All chapter executives should submit semester fresher lists before Friday.', replyTo: null, type: 'text' }
+          ]
+        }
+      ],
+      stories: [
+        { id: 'st-1', author: 'JACOB STU BRIFOR', initials: 'JS', time: '1h ago', text: 'STU Chapter General Meeting holds this Saturday at 4:00 PM. Attendance is mandatory! 🎓', viewed: false },
+        { id: 'st-2', author: '~PhD Minded At 🇨🇦🇨🇦🇨🇦', initials: 'PM', time: '2h ago', text: 'Sending love from Canada to all BNUT members across Ghana! Keep pushing! 🇨🇦🇬🇭', viewed: false },
+        { id: 'st-3', author: '~Abena😎 Adepa🥳🥳', initials: 'AA', time: '4h ago', text: 'Check the new Marketplace & Jobs board inside BNUT! 🥳✨', viewed: false }
+      ],
+      liveChat: [
+        { sender: 'JACOB STU BRIFOR', text: 'Welcome everyone to the BNUT National & STU General Assembly!' },
+        { sender: '~Abena😎 Adepa🥳🥳', text: 'Audio is crystal clear from Sunyani.' },
+        { sender: 'peterkabbah23', text: 'KNUST delegation is connected and listening.' }
+      ],
+      meetings: [
+        {
+          id: 'mtg-1',
+          chapter: 'STU',
+          title: 'STU Chapter General Assembly & Fresher Welcome',
+          date: '2026-12-12',
+          time: '16:00',
+          venue: 'STU Main Auditorium & BNUT Live Room',
+          agenda: '1. Opening Prayer & Constitution Review  2. Welfare Dues & Academic Support  3. Cultural Week Planning',
+          rsvpCount: 84,
+          attending: true
+        },
+        {
+          id: 'mtg-2',
+          chapter: 'ALL',
+          title: 'BNUT National Executives & Chapter Presidents Summit',
+          date: '2026-12-19',
+          time: '19:30',
+          venue: 'BNUT Live Meeting Room (Virtual)',
+          agenda: 'Harmonizing STU, UENR, KNUST, UG, UCC, UEW, UDS, CKT-UTAS & TaTU chapter calendars for 2027.',
+          rsvpCount: 132,
+          attending: false
+        },
+        {
+          id: 'mtg-3',
+          chapter: 'KNUST',
+          title: 'KNUST & UENR Academic Excellence Seminar',
+          date: '2026-12-22',
+          time: '15:00',
+          venue: 'KNUST Great Hall Annex',
+          agenda: 'Project defense tips, NSS posting strategy, and alumni mentorship.',
+          rsvpCount: 59,
+          attending: false
+        }
+      ],
+      marketItems: [
+        {
+          id: 'mkt-1',
+          chapter: 'STU',
+          category: 'Electronics',
+          title: 'HP EliteBook 840 G5 (Core i5, 16GB RAM, 512GB SSD)',
+          price: 3850,
+          seller: 'Benart Stu',
+          handle: '@benart_stu',
+          phone: '233559716934',
+          condition: 'UK Used • Clean'
+        },
+        {
+          id: 'mkt-2',
+          chapter: 'STU',
+          category: 'Books & Handouts',
+          title: 'HND Engineering & ICT Complete Past Questions Bundle',
+          price: 65,
+          seller: 'Mr.Ken',
+          handle: '@mr_ken',
+          phone: '233559716934',
+          condition: 'New Print'
+        },
+        {
+          id: 'mkt-3',
+          chapter: 'UENR',
+          category: 'Hostel & Roommates',
+          title: '1-in-a-Room Self-Contained Hostel Slot (Fiapre Road)',
+          price: 2200,
+          seller: 'Peter S',
+          handle: '@peter_s',
+          phone: '233559716934',
+          condition: 'Per Semester'
+        },
+        {
+          id: 'mkt-4',
+          chapter: 'ALL',
+          category: 'Fashion & Services',
+          title: 'Official BNUT Traditional Smock & Cultural Wear',
+          price: 320,
+          seller: '~Abena😎 Adepa🥳🥳',
+          handle: '@abena_adepa',
+          phone: '233559716934',
+          condition: 'Custom Size'
+        }
+      ],
+      jobs: [
+        {
+          id: 'job-1',
+          chapter: 'ALL',
+          type: 'National Service (NSS)',
+          title: 'IT Support & Software Systems NSS Personnel (2026/2027)',
+          company: 'Enoch Digital Solutions (sopultey)',
+          poster: 'Enoch Digital Solutions',
+          handle: '@sopultey',
+          stipend: 'GH₵ 1,200 + NSS Allowance',
+          deadline: '15 Jan 2027',
+          desc: 'Open to final-year Computer Science, IT, and Engineering students across STU, UENR, KNUST & UG.',
+          applied: false
+        },
+        {
+          id: 'job-2',
+          chapter: 'STU',
+          type: 'Internship',
+          title: 'Industrial Attachment — Civil & Electrical Engineering',
+          company: 'Bono Regional Works & Infrastructure Directorate',
+          poster: 'JACOB STU BRIFOR',
+          handle: '@jacob_stu',
+          stipend: 'GH₵ 800 / month',
+          deadline: '28 Dec 2026',
+          desc: '6-week structured industrial attachment in Sunyani for STU and UENR HND/BTech students.',
+          applied: false
+        },
+        {
+          id: 'job-3',
+          chapter: 'ALL',
+          type: 'Part-Time / Remote',
+          title: 'Campus Brand Ambassador & Social Media Coordinator',
+          company: 'BNUT Student Enterprise Network',
+          poster: '~Abena😎 Adepa🥳🥳',
+          handle: '@abena_adepa',
+          stipend: 'GH₵ 650 / month + Bonus',
+          deadline: '20 Dec 2026',
+          desc: 'Flexible remote student role managing campus events and digital promotions across Ghana tertiary chapters.',
+          applied: false
+        },
+        {
+          id: 'job-4',
+          chapter: 'UDS',
+          type: 'Graduate Role',
+          title: 'Agribusiness & Veterinary Field Extension Officer',
+          company: 'Northern Savannah Agro-Vet Consult',
+          poster: 'Amos Kador, DVM',
+          handle: '@amos_dvm',
+          stipend: 'GH₵ 2,400 / month',
+          deadline: '10 Jan 2027',
+          desc: 'Entry-level graduate role for UDS and CKT-UTAS Agriculture & Animal Science graduates.',
+          applied: false
+        }
+      ]
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return { ...defaultState, ...JSON.parse(saved) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateBadgesAndCounts();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      renderAll();
+      showToast('BNUT National data restored to default!', 'bg-emerald-400');
+    }
+
+    // -----------------------------------------------------------
+    // 3. CHAPTER SWITCHER & FOLLOW / FELLOW SYSTEM
+    // -----------------------------------------------------------
+    function populateChapterSelects() {
+      const optionsHtml = GHANA_CHAPTERS.map(
+        (c) => `<option value="${c.id}" ${c.id === appState.activeChapter ? 'selected' : ''}>${c.name}</option>`
+      ).join('');
+
+      ['desktopChapterSelect', 'mobileChapterSelect', 'meetingChapterInput', 'marketChapterInput', 'jobChapterInput'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = optionsHtml;
+      });
+    }
+
+    function changeActiveChapter(chapterId) {
+      appState.activeChapter = chapterId;
+      saveState();
+      populateChapterSelects();
+
+      const chapterObj = GHANA_CHAPTERS.find((c) => c.id === chapterId) || GHANA_CHAPTERS[0];
+      const reelsPill = document.getElementById('reelsChapterPill');
+      if (reelsPill) reelsPill.textContent = `BNUT Reels • ${chapterId === 'ALL' ? 'All Chapters' : chapterId}`;
+
+      const dirBadge = document.getElementById('directoryChapterBadge');
+      if (dirBadge) dirBadge.textContent = chapterObj.name;
+
+      renderAll();
+      showToast(`Switched view to ${chapterObj.name}`, 'bg-emerald-400');
+    }
+
+    function matchesActiveChapter(itemChapter) {
+      if (appState.activeChapter === 'ALL') return true;
+      return itemChapter === 'ALL' || itemChapter === appState.activeChapter;
+    }
+
+    function isFollowing(handle) {
+      return appState.followedHandles.includes(handle);
+    }
+
+    function toggleFollow(handle, displayName) {
+      if (!handle || handle === appState.user.handle) return;
+      const idx = appState.followedHandles.indexOf(handle);
+      if (idx >= 0) {
+        appState.followedHandles.splice(idx, 1);
+        showToast(`Unfollowed ${displayName || handle}`, 'bg-zinc-400');
+      } else {
+        appState.followedHandles.push(handle);
+        showToast(`You are now following ${displayName || handle}!`, 'bg-emerald-400');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderFollowButton(handle, displayName, compact = false) {
+      if (!handle || handle === appState.user.handle) return '';
+      const following = isFollowing(handle);
+      const sizeClasses = compact ? 'px-2.5 py-1 text-[10px]' : 'px-3 py-1.5 text-xs';
+      if (following) {
+        return `<button onclick="event.stopPropagation(); toggleFollow('${escapeHtml(handle)}', '${escapeHtml(displayName)}')" class="${sizeClasses} rounded-full bg-zinc-800 hover:bg-zinc-700 border border-emerald-500/40 text-emerald-300 font-bold transition-all shrink-0">✓ Following</button>`;
+      }
+      return `<button onclick="event.stopPropagation(); toggleFollow('${escapeHtml(handle)}', '${escapeHtml(displayName)}')" class="${sizeClasses} rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold transition-all shrink-0">+ Follow</button>`;
+    }
+
+    // -----------------------------------------------------------
+    // 4. NAVIGATION & TOASTS
+    // -----------------------------------------------------------
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      const mobileTopBar = document.getElementById('mobileTopBar');
+      if (mobileTopBar) {
+        mobileTopBar.classList.toggle('hidden', tabName === 'reels');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === tabName;
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-zinc-800/90', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+
+      if (tabName !== 'reels' && reelAudioPlaying) stopReelSynth();
+      if (tabName === 'chats') {
+        renderGroupList();
+        renderActiveChat();
+      }
+    }
+
+    function showToast(message, dotColor = 'bg-emerald-400') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastIcon').className = `w-2.5 h-2.5 rounded-full ${dotColor} shrink-0`;
+      document.getElementById('toastText').textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3200);
+    }
+
+    function updateBadgesAndCounts() {
+      const totalUnread = appState.groups.reduce((s, g) => s + (g.unread || 0), 0);
+      ['desktopUnreadBadge', 'mobileUnreadBadge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = totalUnread;
+          el.classList.toggle('hidden', totalUnread === 0);
+        }
+      });
+      const statFollowing = document.getElementById('statFollowingCount');
+      const statFollowers = document.getElementById('statFollowersCount');
+      if (statFollowing) statFollowing.textContent = appState.followedHandles.length;
+      if (statFollowers) statFollowers.textContent = appState.user.followersCount;
+    }
+
+    // -----------------------------------------------------------
+    // 5. REELS (TikTok Vertical Feed + Web Audio Synth + Follow)
+    // -----------------------------------------------------------
+    let audioCtx = null;
+    let reelAudioPlaying = false;
+    let synthInterval = null;
+    let currentVisibleReelIdx = 0;
+    let activeDrawerReelId = null;
+
+    function toggleReelAudio() {
+      reelAudioPlaying ? stopReelSynth() : startReelSynth();
+    }
+
+    function startReelSynth() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        reelAudioPlaying = true;
+        document.getElementById('reelAudioDot').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+        document.getElementById('reelAudioLabel').textContent = 'Sound On';
+
+        clearInterval(synthInterval);
+        let step = 0;
+        const playBeat = () => {
+          if (!reelAudioPlaying) return;
+          const reel = appState.reels[currentVisibleReelIdx] || appState.reels[0];
+          const scale = [1, 1.25, 1.5, 1.875];
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = step % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime((reel.freq || 220) * scale[step % 4], audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.36);
+          step++;
+        };
+        playBeat();
+        synthInterval = setInterval(playBeat, 420);
+      } catch (e) {}
+    }
+
+    function stopReelSynth() {
+      reelAudioPlaying = false;
+      clearInterval(synthInterval);
+      document.getElementById('reelAudioDot').className = 'w-2 h-2 rounded-full bg-zinc-400';
+      document.getElementById('reelAudioLabel').textContent = 'Sound Off';
+    }
+
+    function renderReels() {
+      const container = document.getElementById('reelsContainer');
+      if (!container) return;
+
+      const list = appState.reels.filter((r) => matchesActiveChapter(r.chapter));
+      container.innerHTML = list.map((reel, idx) => `
+        <div data-reel-index="${idx}" ondblclick="handleReelDoubleTap('${reel.id}', event)" class="reel-slide w-full h-[calc(100vh-64px)] md:h-screen relative flex flex-col justify-between p-5 bg-gradient-to-b ${reel.gradient} overflow-hidden select-none">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-72 h-72 rounded-full bg-white/5 blur-2xl animate-pulse-ring"></div>
+            <div class="w-56 h-56 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-3xl flex flex-col items-center justify-center gap-4 animate-float-slow">
+              <div class="flex items-end gap-1.5 h-12">
+                <span class="w-2 bg-emerald-400 rounded-full eq-bar-1"></span>
+                <span class="w-2 bg-amber-400 rounded-full eq-bar-2"></span>
+                <span class="w-2 bg-rose-400 rounded-full eq-bar-3"></span>
+                <span class="w-2 bg-cyan-400 rounded-full eq-bar-4"></span>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-white/75">Double-Tap to Like</span>
+            </div>
+          </div>
+
+          <div class="h-10"></div>
+
+          <div class="relative z-10 flex items-end justify-between gap-3 pb-4 md:pb-6">
+            <div class="flex-1 space-y-2.5 pr-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-extrabold text-sm sm:text-base text-white">${escapeHtml(reel.author)}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">${reel.badge}</span>
+                ${renderFollowButton(reel.handle, reel.author, true)}
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-100 leading-relaxed">${escapeHtml(reel.caption)}</p>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 border border-white/10">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-[11px] text-zinc-200 truncate max-w-[200px]">${escapeHtml(reel.audioTitle)}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-4 shrink-0">
+              <button onclick="toggleReelLike('${reel.id}')" class="flex flex-col items-center gap-1">
+                <div class="w-11 h-11 rounded-full bg-black/55 border border-white/15 flex items-center justify-center text-lg">
+                  ${reel.liked ? '❤️' : '🤍'}
+                </div>
+                <span class="text-xs font-bold text-white">${reel.likes}</span>
+              </button>
+
+              <button onclick="openReelDrawer('${reel.id}')" class="flex flex-col items-center gap-1">
+                <div class="w-11 h-11 rounded-full bg-black/55 border border-white/15 flex items-center justify-center text-lg">💬</div>
+                <span class="text-xs font-bold text-white">${reel.comments.length}</span>
+              </button>
+
+              <button onclick="openReelDrawer('${reel.id}')" class="flex flex-col items-center gap-1">
+                <div class="w-11 h-11 rounded-full bg-emerald-500 text-zinc-950 flex items-center justify-center font-extrabold text-xs shadow-lg">↗</div>
+                <span class="text-[10px] font-bold text-emerald-300">Share</span>
+              </button>
+
+              <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-white/30 flex items-center justify-center animate-spin-disc">
+                <div class="w-3 h-3 rounded-full bg-gradient-to-tr from-emerald-400 to-amber-400"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.onscroll = () => {
+        currentVisibleReelIdx = Math.round(container.scrollTop / (container.clientHeight || 1));
+      };
+    }
+
+    function handleReelDoubleTap(reelId, event) {
+      const slide = event.currentTarget;
+      const rect = slide.getBoundingClientRect();
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.className = 'absolute text-6xl pointer-events-none heart-burst z-30';
+      heart.style.left = `${event.clientX - rect.left}px`;
+      heart.style.top = `${event.clientY - rect.top}px`;
+      slide.appendChild(heart);
+      setTimeout(() => heart.remove(), 900);
+
+      const reel = appState.reels.find((r) => r.id === reelId);
+      if (reel && !reel.liked) {
+        reel.liked = true;
+        reel.likes++;
+        saveState();
+        renderReels();
+      }
+    }
+
+    function toggleReelLike(reelId) {
+      const reel = appState.reels.find((r) => r.id === reelId);
+      if (!reel) return;
+      reel.liked = !reel.liked;
+      reel.likes += reel.liked ? 1 : -1;
+      saveState();
+      renderReels();
+    }
+
+    function openReelDrawer(reelId) {
+      activeDrawerReelId = reelId;
+      const reel = appState.reels.find((r) => r.id === reelId);
+      if (!reel) return;
+
+      document.getElementById('reelShareGroupsList').innerHTML = appState.groups.map((g) => `
+        <button onclick="shareReelToGroup('${reel.id}', '${g.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-emerald-500 hover:text-zinc-950 text-xs font-semibold text-zinc-200">
+          ${g.icon} ${escapeHtml(g.name)}
+        </button>
+      `).join('');
+
+      document.getElementById('reelCommentsList').innerHTML = reel.comments.length
+        ? reel.comments.map((c) => `
+            <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs">
+              <p class="font-bold text-emerald-400">${escapeHtml(c.author)}</p>
+              <p class="text-zinc-200 mt-0.5">${escapeHtml(c.text)}</p>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-zinc-500 text-center py-6">No comments yet.</p>`;
+
+      document.getElementById('reelDrawerModal').classList.remove('hidden');
+    }
+
+    function closeReelDrawer() {
+      document.getElementById('reelDrawerModal').classList.add('hidden');
+    }
+
+    function submitReelComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('reelCommentInput');
+      const text = input.value.trim();
+      if (!text || !activeDrawerReelId) return;
+      const reel = appState.reels.find((r) => r.id === activeDrawerReelId);
+      if (reel) {
+        reel.comments.push({ author: appState.user.name, text });
+        saveState();
+        input.value = '';
+        openReelDrawer(activeDrawerReelId);
+        renderReels();
+      }
+    }
+
+    function shareReelToGroup(reelId, groupId) {
+      const reel = appState.reels.find((r) => r.id === reelId);
+      const group = appState.groups.find((g) => g.id === groupId);
+      if (!reel || !group) return;
+      group.messages.push({
+        id: 'msg-' + Date.now(),
+        sender: appState.user.name,
+        initials: appState.user.initials,
+        mine: true,
+        time: getCurrentTime(),
+        text: `🎬 Shared Reel from ${reel.author}: "${reel.caption}"`,
+        replyTo: null,
+        type: 'text'
+      });
+      saveState();
+      closeReelDrawer();
+      showToast(`Shared to ${group.name}!`, 'bg-emerald-400');
+    }
+
+    // -----------------------------------------------------------
+    // 6. SOCIAL FEED & STORIES
+    // -----------------------------------------------------------
+    let composerImageDataUrl = null;
+
+    function handlePostImageSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        composerImageDataUrl = e.target.result;
+        document.getElementById('composerImagePreview').src = composerImageDataUrl;
+        document.getElementById('composerImagePreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearComposerImage() {
+      composerImageDataUrl = null;
+      document.getElementById('postImageInput').value = '';
+      document.getElementById('composerImagePreviewWrap').classList.add('hidden');
+    }
+
+    function toggleComposerPoll() {
+      document.getElementById('composerPollBuilder').classList.toggle('hidden');
+    }
+
+    function publishSocialPost() {
+      const input = document.getElementById('postComposerInput');
+      const content = input.value.trim();
+      const category = document.getElementById('postCategorySelect').value;
+      const pollHidden = document.getElementById('composerPollBuilder').classList.contains('hidden');
+      const opt1 = document.getElementById('pollOpt1').value.trim();
+      const opt2 = document.getElementById('pollOpt2').value.trim();
+
+      if (!content && !composerImageDataUrl) {
+        showToast('Write a post or attach a photo first.', 'bg-amber-400');
+        return;
+      }
+
+      appState.posts.unshift({
+        id: 'post-' + Date.now(),
+        chapter: appState.activeChapter,
+        author: appState.user.name,
+        handle: appState.user.handle,
+        initials: appState.user.initials,
+        avatarGrad: 'from-emerald-400 to-cyan-500',
+        category,
+        time: 'Just now',
+        content,
+        image: composerImageDataUrl,
+        poll: !pollHidden && opt1 && opt2 ? { opt1, votes1: 1, opt2, votes2: 0, userChoice: 1 } : null,
+        likes: 1,
+        liked: true,
+        reposts: 0,
+        reposted: false,
+        replies: []
+      });
+
+      saveState();
+      input.value = '';
+      clearComposerImage();
+      document.getElementById('composerPollBuilder').classList.add('hidden');
+      renderSocialFeed();
+      showToast('Posted to BNUT Social Feed!', 'bg-emerald-400');
+    }
+
+    function setFeedFilter(filter) {
+      appState.feedFilter = filter;
+      document.querySelectorAll('.feed-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-feed-filter') === filter;
+        btn.className = active
+          ? 'feed-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950'
+          : 'feed-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800';
+      });
+      renderSocialFeed();
+    }
+
+    function renderSocialFeed() {
+      const container = document.getElementById('socialFeedList');
+      if (!container) return;
+
+      const filtered = appState.posts.filter((p) => {
+        if (!matchesActiveChapter(p.chapter)) return false;
+        if (appState.feedFilter === 'FOLLOWING') return isFollowing(p.handle);
+        if (appState.feedFilter !== 'ALL') return p.category === appState.feedFilter;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-zinc-500 bg-surface border border-zinc-800 rounded-3xl">No posts in this filter yet. Follow members or switch to All Updates!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((post) => {
+        let pollHtml = '';
+        if (post.poll) {
+          const total = post.poll.votes1 + post.poll.votes2 || 1;
+          const p1 = Math.round((post.poll.votes1 / total) * 100);
+          const p2 = 100 - p1;
+          pollHtml = `
+            <div class="space-y-2 pt-1">
+              <button onclick="voteOnPoll('${post.id}', 1)" class="w-full text-left relative overflow-hidden p-3 rounded-2xl border ${post.poll.userChoice === 1 ? 'border-emerald-400 bg-emerald-500/10' : 'border-zinc-800 bg-zinc-900'}">
+                <div class="absolute inset-y-0 left-0 bg-emerald-500/15" style="width:${p1}%"></div>
+                <div class="relative flex justify-between text-xs font-bold"><span>${escapeHtml(post.poll.opt1)}</span><span class="text-emerald-400">${p1}%</span></div>
+              </button>
+              <button onclick="voteOnPoll('${post.id}', 2)" class="w-full text-left relative overflow-hidden p-3 rounded-2xl border ${post.poll.userChoice === 2 ? 'border-amber-400 bg-amber-500/10' : 'border-zinc-800 bg-zinc-900'}">
+                <div class="absolute inset-y-0 left-0 bg-amber-500/15" style="width:${p2}%"></div>
+                <div class="relative flex justify-between text-xs font-bold"><span>${escapeHtml(post.poll.opt2)}</span><span class="text-amber-400">${p2}%</span></div>
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-surface border border-zinc-800/80 rounded-3xl p-4 sm:p-5 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br ${post.avatarGrad} flex items-center justify-center font-bold text-zinc-950 text-sm shrink-0">
+                  ${escapeHtml(post.initials)}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="font-bold text-sm text-white truncate">${escapeHtml(post.author)}</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-emerald-300">${post.chapter}</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(post.handle)} &bull; ${post.time}</p>
+                </div>
+              </div>
+              ${renderFollowButton(post.handle, post.author, true)}
+            </div>
+
+            <p class="text-sm text-zinc-100 leading-relaxed whitespace-pre-line">${escapeHtml(post.content).replace(/(#[a-zA-Z0-9_]+)/g, '<span class="text-emerald-400 font-semibold">$1</span>')}</p>
+            ${post.image ? `<img src="${post.image}" class="w-full max-h-80 object-cover rounded-2xl border border-zinc-800" />` : ''}
+            ${pollHtml}
+
+            <div class="flex items-center justify-between pt-2 border-t border-zinc-800/70 text-xs text-zinc-400">
+              <button onclick="togglePostLike('${post.id}')" class="px-2.5 py-1.5 rounded-xl hover:bg-zinc-900 ${post.liked ? 'text-rose-400 font-bold' : ''}">
+                ${post.liked ? '❤️' : '🤍'} ${post.likes}
+              </button>
+              <button onclick="togglePostRepost('${post.id}')" class="px-2.5 py-1.5 rounded-xl hover:bg-zinc-900 ${post.reposted ? 'text-emerald-400 font-bold' : ''}">
+                🔁 ${post.reposts}
+              </button>
+              <button onclick="forwardPostToActiveGroup('${post.id}')" class="px-2.5 py-1.5 rounded-xl hover:bg-zinc-900 text-cyan-400 font-semibold">
+                Forward to Chat
+              </button>
+            </div>
+
+            ${post.replies.map((r) => `<div class="px-3 py-2 rounded-2xl bg-zinc-900 text-xs"><strong class="text-emerald-300">${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}</div>`).join('')}
+
+            <form onsubmit="submitPostReply(event, '${post.id}')" class="flex gap-2">
+              <input id="replyInput-${post.id}" type="text" placeholder="Write a comment..." class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-white">Reply</button>
+            </form>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function voteOnPoll(postId, opt) {
+      const post = appState.posts.find((p) => p.id === postId);
+      if (!post || !post.poll || post.poll.userChoice === opt) return;
+      if (post.poll.userChoice === 1) post.poll.votes1--;
+      if (post.poll.userChoice === 2) post.poll.votes2--;
+      opt === 1 ? post.poll.votes1++ : post.poll.votes2++;
+      post.poll.userChoice = opt;
+      saveState();
+      renderSocialFeed();
+    }
+
+    function togglePostLike(postId) {
+      const post = appState.posts.find((p) => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      saveState();
+      renderSocialFeed();
+    }
+
+    function togglePostRepost(postId) {
+      const post = appState.posts.find((p) => p.id === postId);
+      if (!post) return;
+      post.reposted = !post.reposted;
+      post.reposts += post.reposted ? 1 : -1;
+      saveState();
+      renderSocialFeed();
+    }
+
+    function submitPostReply(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`replyInput-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = appState.posts.find((p) => p.id === postId);
+      if (post) {
+        post.replies.push({ author: appState.user.name, text });
+        saveState();
+        renderSocialFeed();
+      }
+    }
+
+    function forwardPostToActiveGroup(postId) {
+      const post = appState.posts.find((p) => p.id === postId);
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId) || appState.groups[0];
+      if (!post || !group) return;
+      group.messages.push({
+        id: 'msg-' + Date.now(),
+        sender: appState.user.name,
+        initials: appState.user.initials,
+        mine: true,
+        time: getCurrentTime(),
+        text: `📌 Forwarded from Feed (${post.author}): "${post.content}"`,
+        replyTo: null,
+        type: 'text'
+      });
+      saveState();
+      showToast(`Forwarded to ${group.name}!`, 'bg-cyan-400');
+    }
+
+    // -----------------------------------------------------------
+    // 7. WHATSAPP-STYLE GROUP CHATS
+    // -----------------------------------------------------------
+    let replyingToMessage = null;
+
+    function setChatCategory(cat) {
+      appState.chatCategory = cat;
+      const b1 = document.getElementById('tabChatOfficial');
+      const b2 = document.getElementById('tabChatFun');
+      if (cat === 'Official') {
+        b1.className = 'py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950';
+        b2.className = 'py-2 rounded-xl text-xs font-bold text-zinc-400';
+      } else {
+        b1.className = 'py-2 rounded-xl text-xs font-bold text-zinc-400';
+        b2.className = 'py-2 rounded-xl text-xs font-bold bg-fuchsia-600 text-white';
+      }
+      renderGroupList();
+    }
+
+    function renderGroupList() {
+      const container = document.getElementById('groupListContainer');
+      if (!container) return;
+      const q = (document.getElementById('groupSearchInput')?.value || '').toLowerCase();
+      const list = appState.groups.filter((g) => g.category === appState.chatCategory && g.name.toLowerCase().includes(q));
+
+      container.innerHTML = list.map((g) => {
+        const active = g.id === appState.activeGroupId;
+        const last = g.messages[g.messages.length - 1];
+        return `
+          <div onclick="selectGroupChat('${g.id}')" class="p-3.5 flex items-center gap-3 cursor-pointer ${active ? 'bg-zinc-900 border-l-4 border-emerald-400' : 'hover:bg-zinc-900/50'}">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-800 flex items-center justify-center text-lg shrink-0">${g.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-center gap-1">
+                <h4 class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(g.name)}</h4>
+                <span class="text-[10px] text-zinc-500 shrink-0">${last ? last.time : ''}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 truncate mt-0.5">${last ? escapeHtml(last.sender.split(' ')[0] + ': ' + last.text) : g.rule}</p>
+            </div>
+            ${g.unread > 0 ? `<span class="w-5 h-5 rounded-full bg-emerald-500 text-zinc-950 text-[10px] font-extrabold flex items-center justify-center">${g.unread}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectGroupChat(groupId) {
+      appState.activeGroupId = groupId;
+      const group = appState.groups.find((g) => g.id === groupId);
+      if (group) group.unread = 0;
+      saveState();
+      renderGroupList();
+      renderActiveChat();
+
+      if (window.innerWidth < 768) {
+        document.getElementById('chatSidebarPane').classList.add('hidden');
+        document.getElementById('chatConversationPane').classList.remove('hidden');
+        document.getElementById('chatConversationPane').classList.add('flex');
+      }
+    }
+
+    function closeMobileChatRoom() {
+      document.getElementById('chatSidebarPane').classList.remove('hidden');
+      document.getElementById('chatConversationPane').classList.add('hidden');
+      document.getElementById('chatConversationPane').classList.remove('flex');
+    }
+
+    function renderActiveChat() {
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId) || appState.groups[0];
+      if (!group) return;
+
+      document.getElementById('activeGroupIcon').textContent = group.icon;
+      document.getElementById('activeGroupName').textContent = group.name;
+      document.getElementById('activeGroupBadge').textContent = `${group.memberCount || 120} MEMBERS`;
+      document.getElementById('activeGroupMembers').textContent = group.members;
+      document.getElementById('pinnedGroupRuleText').textContent = `📌 ${group.rule}`;
+      document.getElementById('pinnedMediaCount').textContent = `${group.mediaCount || 50} Media`;
+
+      const container = document.getElementById('chatMessagesContainer');
+      container.innerHTML = group.messages.map((msg) => {
+        const replyHtml = msg.replyTo ? `<div class="mb-1 px-2.5 py-1 rounded-xl bg-black/30 border-l-2 border-cyan-400 text-[10px]"><strong>${escapeHtml(msg.replyTo.sender)}:</strong> ${escapeHtml(msg.replyTo.text)}</div>` : '';
+        const body = msg.type === 'image' && msg.image
+          ? `<img src="${msg.image}" class="rounded-xl max-h-52 object-cover mb-1" /><p class="text-xs">${escapeHtml(msg.text)}</p>`
+          : `<p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(msg.text)}</p>`;
+
+        if (msg.mine) {
+          return `
+            <div class="flex justify-end group">
+              <div class="max-w-[82%] sm:max-w-[70%] rounded-3xl rounded-br-md px-4 py-2.5 bg-gradient-to-br from-emerald-600 to-teal-700 text-white">
+                ${replyHtml}${body}
+                <div class="flex items-center justify-end gap-2 mt-1 text-[10px] text-emerald-100/80">
+                  <button onclick="setChatReply('${msg.id}')" class="opacity-0 group-hover:opacity-100 underline">Reply</button>
+                  <span>${msg.time} ✓✓</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-end gap-2 group">
+            <div class="w-7 h-7 rounded-full bg-zinc-800 flex items-center justify-center text-[10px] font-bold shrink-0">${escapeHtml(msg.initials)}</div>
+            <div class="max-w-[82%] sm:max-w-[70%] rounded-3xl rounded-bl-md px-4 py-2.5 bg-surface border border-zinc-800 text-zinc-100">
+              <p class="text-[11px] font-bold text-amber-400 mb-0.5">${escapeHtml(msg.sender)}</p>
+              ${replyHtml}${body}
+              <div class="flex items-center justify-between gap-3 mt-1 text-[10px] text-zinc-500">
+                <button onclick="setChatReply('${msg.id}')" class="opacity-0 group-hover:opacity-100 text-cyan-400 underline">Reply</button>
+                <span class="ml-auto">${msg.time}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function setChatReply(msgId) {
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId);
+      const msg = group?.messages.find((m) => m.id === msgId);
+      if (!msg) return;
+      replyingToMessage = { sender: msg.sender, text: msg.text };
+      document.getElementById('replyPreviewSender').textContent = `Replying to ${msg.sender}`;
+      document.getElementById('replyPreviewText').textContent = msg.text;
+      document.getElementById('replyPreviewBanner').classList.remove('hidden');
+    }
+
+    function cancelChatReply() {
+      replyingToMessage = null;
+      document.getElementById('replyPreviewBanner').classList.add('hidden');
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId);
+      if (!group) return;
+
+      group.messages.push({
+        id: 'msg-' + Date.now(),
+        sender: appState.user.name,
+        initials: appState.user.initials,
+        mine: true,
+        time: getCurrentTime(),
+        text,
+        replyTo: replyingToMessage,
+        type: 'text'
+      });
+      input.value = '';
+      cancelChatReply();
+      saveState();
+      renderGroupList();
+      renderActiveChat();
+      setTimeout(simulateIncomingMemberMessage, 950);
+    }
+
+    function sendChatImageMessage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const group = appState.groups.find((g) => g.id === appState.activeGroupId);
+        if (!group) return;
+        group.messages.push({
+          id: 'msg-' + Date.now(),
+          sender: appState.user.name,
+          initials: appState.user.initials,
+          mine: true,
+          time: getCurrentTime(),
+          text: 'Shared an image',
+          image: ev.target.result,
+          replyTo: null,
+          type: 'image'
+        });
+        saveState();
+        renderActiveChat();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendVoiceNoteSimulation() {
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId);
+      if (!group) return;
+      group.messages.push({
+        id: 'msg-' + Date.now(),
+        sender: appState.user.name,
+        initials: appState.user.initials,
+        mine: true,
+        time: getCurrentTime(),
+        text: '🎤 Voice Note (0:09)',
+        replyTo: null,
+        type: 'text'
+      });
+      saveState();
+      renderActiveChat();
+    }
+
+    function simulateIncomingMemberMessage() {
+      const group = appState.groups.find((g) => g.id === appState.activeGroupId);
+      if (!group) return;
+      const pool = group.category === 'Official'
+        ? [
+            { name: 'JACOB STU BRIFOR', initials: 'JS', text: 'Well received! Let us keep all chapter members informed.' },
+            { name: 'Mr.Ken', initials: 'MK', text: 'Noted with thanks. Added to the union minutes.' }
+          ]
+        : [
+            { name: '~PhD Minded At 🇨🇦🇨🇦🇨🇦', initials: 'PM', text: 'Hahaha BNUTS FUN HUB 😍 never sleeps! 😂🙌' },
+            { name: '~Abena😎 Adepa🥳🥳', initials: 'AA', text: 'Facts!! See everybody at the weekend hangout 🥳🔥' }
+          ];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('typingMemberName').textContent = `${pick.name} is typing...`;
+      document.getElementById('chatTypingIndicator').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('chatTypingIndicator').classList.add('hidden');
+        group.messages.push({
+          id: 'msg-' + Date.now(),
+          sender: pick.name,
+          initials: pick.initials,
+          mine: false,
+          time: getCurrentTime(),
+          text: pick.text,
+          replyTo: null,
+          type: 'text'
+        });
+        saveState();
+        renderGroupList();
+        renderActiveChat();
+      }, 850);
+    }
+
+    function openNewGroupModal() { document.getElementById('newGroupModal').classList.remove('hidden'); }
+    function closeNewGroupModal() { document.getElementById('newGroupModal').classList.add('hidden'); }
+
+    function createNewGroup(e) {
+      e.preventDefault();
+      const category = document.querySelector('input[name="newGroupCategory"]:checked').value;
+      const name = document.getElementById('newGroupName').value.trim();
+      const desc = document.getElementById('newGroupDesc').value.trim() || 'Official BNUT Chapter Group';
+      if (!name) return;
+
+      const grp = {
+        id: 'grp-' + Date.now(),
+        chapter: appState.activeChapter,
+        name,
+        category,
+        icon: category === 'Official' ? '🎓' : '😍',
+        memberCount: 45,
+        mediaCount: 1,
+        rule: desc,
+        members: 'You & Chapter Members',
+        unread: 0,
+        messages: [{ id: 'm-' + Date.now(), sender: appState.user.name, initials: appState.user.initials, mine: true, time: getCurrentTime(), text: `Welcome to ${name}!`, replyTo: null, type: 'text' }]
+      };
+      appState.groups.unshift(grp);
+      saveState();
+      closeNewGroupModal();
+      setChatCategory(category);
+      selectGroupChat(grp.id);
+    }
+
+    // -----------------------------------------------------------
+    // 8. LIVE MEETING ROOM
+    // -----------------------------------------------------------
+    let liveControls = { mic: true, cam: false, screen: false, hand: false };
+    let liveSeconds = 868;
+
+    setInterval(() => {
+      liveSeconds++;
+      const h = String(Math.floor(liveSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((liveSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(liveSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('liveMeetingTimer');
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    function renderLiveRoom() {
+      const speakers = [
+        { name: 'JACOB STU BRIFOR', role: 'President (Speaking)', initials: 'JS', speaking: true },
+        { name: '~Abena😎 Adepa🥳🥳', role: 'Women’s Comm.', initials: 'AA', speaking: false },
+        { name: 'peterkabbah23', role: 'KNUST Rep', initials: 'PK', speaking: false },
+        { name: appState.user.name, role: liveControls.hand ? '✋ Hand Raised' : 'Participant', initials: appState.user.initials, speaking: liveControls.mic }
+      ];
+
+      document.getElementById('liveSpeakerGrid').innerHTML = speakers.map((sp) => `
+        <div class="p-4 rounded-2xl bg-zinc-900 border ${sp.speaking ? 'border-emerald-400 shadow-lg shadow-emerald-500/10' : 'border-zinc-800'} flex flex-col items-center text-center gap-2">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-amber-500 flex items-center justify-center font-extrabold text-zinc-950 text-sm">
+            ${escapeHtml(sp.initials)}
+          </div>
+          <p class="text-xs font-bold text-white truncate w-full">${escapeHtml(sp.name)}</p>
+          <span class="text-[10px] font-semibold ${sp.speaking ? 'text-emerald-400' : 'text-zinc-400'}">${sp.role}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('liveChatMessages').innerHTML = appState.liveChat.map((c) => `
+        <div class="px-3 py-1.5 rounded-xl bg-zinc-900"><strong class="text-emerald-400">${escapeHtml(c.sender)}:</strong> <span class="text-zinc-200">${escapeHtml(c.text)}</span></div>
+      `).join('');
+    }
+
+    function toggleLiveControl(key) {
+      liveControls[key] = !liveControls[key];
+      document.getElementById('btnLiveMic').textContent = liveControls.mic ? '🎙️ Mic On' : '🔇 Mic Muted';
+      document.getElementById('btnLiveMic').className = liveControls.mic ? 'px-4 py-2.5 rounded-2xl bg-emerald-500 text-zinc-950 text-xs font-extrabold' : 'px-4 py-2.5 rounded-2xl bg-zinc-800 text-zinc-300 text-xs font-bold';
+      document.getElementById('btnLiveCam').textContent = liveControls.cam ? '📹 Camera On' : '📹 Camera Off';
+      document.getElementById('btnLiveScreen').textContent = liveControls.screen ? '🖥️ Sharing Screen' : '🖥️ Share Screen';
+      document.getElementById('btnLiveHand').textContent = liveControls.hand ? '✋ Hand Raised!' : '✋ Raise Hand';
+      renderLiveRoom();
+    }
+
+    function sendLiveChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('liveChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.liveChat.push({ sender: appState.user.name, text });
+      input.value = '';
+      saveState();
+      renderLiveRoom();
+    }
+
+    function copyLiveMeetingLink() {
+      const dummy = document.createElement('input');
+      dummy.value = window.location.href;
+      document.body.appendChild(dummy);
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast('Live Assembly invite link copied!', 'bg-cyan-400');
+    }
+
+    function openStartLiveModal() { document.getElementById('startLiveModal').classList.remove('hidden'); }
+    function closeStartLiveModal() { document.getElementById('startLiveModal').classList.add('hidden'); }
+
+    function launchNewLiveMeeting(e) {
+      e.preventDefault();
+      const title = document.getElementById('newLiveTitleInput').value.trim();
+      if (!title) return;
+      document.getElementById('liveMeetingTitle').textContent = title;
+      document.getElementById('liveMeetingHost').textContent = `Hosted by ${appState.user.name} (${appState.activeChapter})`;
+      closeStartLiveModal();
+      showToast('Live Meeting session started!', 'bg-rose-400');
+    }
+
+    // -----------------------------------------------------------
+    // 9. ANNOUNCEMENTS & GENERAL MEETING DATES
+    // -----------------------------------------------------------
+    function renderMeetings() {
+      const container = document.getElementById('meetingsListContainer');
+      if (!container) return;
+      const list = appState.meetings.filter((m) => matchesActiveChapter(m.chapter));
+
+      container.innerHTML = list.map((m) => `
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-5 space-y-3 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">${m.chapter} CHAPTER</span>
+            <span class="text-xs font-bold text-emerald-400">📅 ${m.date} at ${m.time}</span>
+          </div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-white">${escapeHtml(m.title)}</h3>
+          <p class="text-xs text-cyan-300 font-semibold">📍 Venue: ${escapeHtml(m.venue)}</p>
+          <p class="text-xs text-zinc-300 leading-relaxed bg-zinc-900/90 p-3 rounded-2xl border border-zinc-800">${escapeHtml(m.agenda)}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs text-zinc-400">👥 ${m.rsvpCount} Members Attending</span>
+            <button onclick="toggleMeetingRsvp('${m.id}')" class="px-4 py-2 rounded-xl text-xs font-extrabold ${m.attending ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-800 text-white hover:bg-zinc-700'}">
+              ${m.attending ? '✓ Attending (RSVP Confirmed)' : '+ RSVP to Attend'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMeetingRsvp(id) {
+      const m = appState.meetings.find((x) => x.id === id);
+      if (!m) return;
+      m.attending = !m.attending;
+      m.rsvpCount += m.attending ? 1 : -1;
+      saveState();
+      renderMeetings();
+    }
+
+    function openScheduleMeetingModal() { document.getElementById('scheduleMeetingModal').classList.remove('hidden'); }
+    function closeScheduleMeetingModal() { document.getElementById('scheduleMeetingModal').classList.add('hidden'); }
+
+    function createMeetingAnnouncement(e) {
+      e.preventDefault();
+      appState.meetings.unshift({
+        id: 'mtg-' + Date.now(),
+        chapter: document.getElementById('meetingChapterInput').value,
+        title: document.getElementById('meetingTitleInput').value.trim(),
+        date: document.getElementById('meetingDateInput').value,
+        time: document.getElementById('meetingTimeInput').value,
+        venue: document.getElementById('meetingVenueInput').value.trim(),
+        agenda: document.getElementById('meetingAgendaInput').value.trim(),
+        rsvpCount: 1,
+        attending: true
+      });
+      saveState();
+      closeScheduleMeetingModal();
+      renderMeetings();
+      showToast('General Meeting & Notice published!', 'bg-amber-400');
+    }
+
+    // -----------------------------------------------------------
+    // 10. STUDENT MARKETPLACE (GHS)
+    // -----------------------------------------------------------
+    function setMarketCategory(cat) {
+      appState.marketCategory = cat;
+      document.querySelectorAll('.mkt-cat-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-mkt') === cat;
+        btn.className = active
+          ? 'mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950'
+          : 'mkt-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800';
+      });
+      renderMarketplace();
+    }
+
+    function renderMarketplace() {
+      const container = document.getElementById('marketGridContainer');
+      if (!container) return;
+      const list = appState.marketItems.filter((item) => {
+        if (!matchesActiveChapter(item.chapter)) return false;
+        if (appState.marketCategory !== 'ALL' && item.category !== appState.marketCategory) return false;
+        return true;
+      });
+
+      container.innerHTML = list.map((item) => `
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${item.chapter} &bull; ${item.category}</span>
+              <span class="text-[10px] text-zinc-400">${escapeHtml(item.condition)}</span>
+            </div>
+            <h3 class="font-bold text-sm text-white leading-snug">${escapeHtml(item.title)}</h3>
+            <p class="font-display font-extrabold text-xl text-emerald-400">GH₵ ${Number(item.price).toLocaleString()}</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-zinc-800/80">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-zinc-300 font-semibold truncate">Seller: ${escapeHtml(item.seller)}</span>
+              ${renderFollowButton(item.handle, item.seller, true)}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="inquireMarketInChat('${escapeHtml(item.title)}', '${escapeHtml(item.seller)}')" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white">
+                💬 Chat
+              </button>
+              <a href="https://wa.me/${item.phone}?text=${encodeURIComponent('Hello ' + item.seller + ', I saw your listing on BNUT Marketplace: ' + item.title)}" target="_blank" rel="noopener" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold text-center">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function inquireMarketInChat(title, seller) {
+      const grp = appState.groups[0];
+      if (grp) {
+        grp.messages.push({
+          id: 'msg-' + Date.now(),
+          sender: appState.user.name,
+          initials: appState.user.initials,
+          mine: true,
+          time: getCurrentTime(),
+          text: `🛍️ Marketplace Inquiry for ${seller}: Is "${title}" still available?`,
+          replyTo: null,
+          type: 'text'
+        });
+        saveState();
+      }
+      switchTab('chats');
+      showToast('Inquiry posted to group chat!', 'bg-cyan-400');
+    }
+
+    function openPostMarketModal() { document.getElementById('postMarketModal').classList.remove('hidden'); }
+    function closePostMarketModal() { document.getElementById('postMarketModal').classList.add('hidden'); }
+
+    function createMarketListing(e) {
+      e.preventDefault();
+      const rawPhone = document.getElementById('marketPhoneInput').value.replace(/\D/g, '');
+      const phone = rawPhone.startsWith('0') ? '233' + rawPhone.slice(1) : rawPhone || '233559716934';
+      appState.marketItems.unshift({
+        id: 'mkt-' + Date.now(),
+        chapter: document.getElementById('marketChapterInput').value,
+        category: document.getElementById('marketCatInput').value,
+        title: document.getElementById('marketTitleInput').value.trim(),
+        price: Number(document.getElementById('marketPriceInput').value) || 100,
+        seller: appState.user.name,
+        handle: appState.user.handle,
+        phone,
+        condition: 'Student Listing'
+      });
+      saveState();
+      closePostMarketModal();
+      renderMarketplace();
+      showToast('Item listed on BNUT Marketplace!', 'bg-cyan-400');
+    }
+
+    // -----------------------------------------------------------
+    // 11. JOBS, INTERNSHIPS & NSS BOARD
+    // -----------------------------------------------------------
+    let activeApplyJobId = null;
+
+    function setJobFilter(filter) {
+      appState.jobFilter = filter;
+      document.querySelectorAll('.job-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-job') === filter;
+        btn.className = active
+          ? 'job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-zinc-950'
+          : 'job-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800';
+      });
+      renderJobsBoard();
+    }
+
+    function renderJobsBoard() {
+      const container = document.getElementById('jobsListContainer');
+      if (!container) return;
+
+      const list = appState.jobs.filter((j) => {
+        if (!matchesActiveChapter(j.chapter)) return false;
+        if (appState.jobFilter !== 'ALL' && j.type !== appState.jobFilter) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-zinc-500 bg-surface border border-zinc-800 rounded-3xl">No opportunities listed under this filter yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((job) => `
+        <div class="bg-surface border border-zinc-800/80 rounded-3xl p-5 flex flex-col justify-between space-y-3.5 shadow-lg">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">${job.type}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-emerald-300">${job.chapter}</span>
+            </div>
+            <h3 class="font-display font-extrabold text-base text-white leading-snug">${escapeHtml(job.title)}</h3>
+            <p class="text-xs font-bold text-cyan-400">🏢 ${escapeHtml(job.company)}</p>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-zinc-300">
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-bold">💰 ${escapeHtml(job.stipend)}</span>
+              <span class="text-zinc-400">⏳ Deadline: <strong class="text-white">${escapeHtml(job.deadline)}</strong></span>
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed pt-1">${escapeHtml(job.desc)}</p>
+          </div>
+
+          <div class="space-y-2.5 pt-3 border-t border-zinc-800/80">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-zinc-400 truncate">Posted by <strong class="text-zinc-200">${escapeHtml(job.poster)}</strong></span>
+              ${renderFollowButton(job.handle, job.poster, true)}
+            </div>
+            <button onclick="openApplyJobModal('${job.id}')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold transition-all ${job.applied ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/40' : 'bg-gradient-to-r from-violet-500 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white shadow-lg'}">
+              ${job.applied ? '✓ Application Submitted' : 'Apply Now / Express Interest'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPostJobModal() { document.getElementById('postJobModal').classList.remove('hidden'); }
+    function closePostJobModal() { document.getElementById('postJobModal').classList.add('hidden'); }
+
+    function createJobListing(e) {
+      e.preventDefault();
+      appState.jobs.unshift({
+        id: 'job-' + Date.now(),
+        chapter: document.getElementById('jobChapterInput').value,
+        type: document.getElementById('jobTypeInput').value,
+        title: document.getElementById('jobTitleInput').value.trim(),
+        company: document.getElementById('jobCompanyInput').value.trim(),
+        poster: appState.user.name,
+        handle: appState.user.handle,
+        stipend: document.getElementById('jobStipendInput').value.trim(),
+        deadline: document.getElementById('jobDeadlineInput').value.trim(),
+        desc: document.getElementById('jobDescInput').value.trim(),
+        applied: false
+      });
+      saveState();
+      closePostJobModal();
+      renderJobsBoard();
+      showToast('Opportunity published to BNUT Jobs Board!', 'bg-violet-400');
+    }
+
+    function openApplyJobModal(jobId) {
+      activeApplyJobId = jobId;
+      const job = appState.jobs.find((j) => j.id === jobId);
+      if (!job) return;
+      document.getElementById('applyJobTitle').textContent = job.title;
+      document.getElementById('applyJobCompany').textContent = `${job.company} • ${job.stipend}`;
+      document.getElementById('applyJobModal').classList.remove('hidden');
+    }
+
+    function closeApplyJobModal() {
+      document.getElementById('applyJobModal').classList.add('hidden');
+      activeApplyJobId = null;
+    }
+
+    function submitJobApplication(e) {
+      e.preventDefault();
+      const job = appState.jobs.find((j) => j.id === activeApplyJobId);
+      if (job) {
+        job.applied = true;
+        saveState();
+        renderJobsBoard();
+      }
+      closeApplyJobModal();
+      showToast('Application sent to recruiter! Good luck!', 'bg-emerald-400');
+    }
+
+    // -----------------------------------------------------------
+    // 12. STORIES, MEMBERS DIRECTORY, PROFILE & TERMS MODAL
+    // -----------------------------------------------------------
+    let activeStoryId = null;
+
+    function renderStories() {
+      const strip = document.getElementById('feedStoriesStrip');
+      if (!strip) return;
+      strip.innerHTML = appState.stories.map((st) => `
+        <button onclick="openStoryViewer('${st.id}')" class="flex flex-col items-center gap-1 shrink-0">
+          <div class="w-14 h-14 rounded-full ${st.viewed ? 'story-ring-viewed' : 'story-ring'}">
+            <div class="w-full h-full rounded-full bg-zinc-900 flex items-center justify-center font-extrabold text-xs text-white">${escapeHtml(st.initials)}</div>
+          </div>
+          <span class="text-[10px] text-zinc-300 max-w-[64px] truncate">${escapeHtml(st.author.split(' ')[0])}</span>
+        </button>
+      `).join('');
+    }
+
+    function openStoryViewer(id) {
+      activeStoryId = id;
+      const st = appState.stories.find((s) => s.id === id);
+      if (!st) return;
+      st.viewed = true;
+      saveState();
+      renderStories();
+      document.getElementById('storyViewerAuthor').textContent = st.author;
+      document.getElementById('storyViewerTime').textContent = st.time;
+      document.getElementById('storyViewerText').textContent = st.text;
+      document.getElementById('storyViewerModal').classList.remove('hidden');
+    }
+
+    function closeStoryViewer() { document.getElementById('storyViewerModal').classList.add('hidden'); }
+    function openCreateStoryModal() { document.getElementById('createStoryModal').classList.remove('hidden'); }
+    function closeCreateStoryModal() { document.getElementById('createStoryModal').classList.add('hidden'); }
+
+    function publishNewStory(e) {
+      e.preventDefault();
+      const text = document.getElementById('newStoryText').value.trim();
+      if (!text) return;
+      appState.stories.unshift({ id: 'st-' + Date.now(), author: appState.user.name, initials: appState.user.initials, time: 'Just now', text, viewed: false });
+      saveState();
+      document.getElementById('newStoryText').value = '';
+      closeCreateStoryModal();
+      renderStories();
+      showToast('24h Status posted!', 'bg-emerald-400');
+    }
+
+    function replyToStory(e) {
+      e.preventDefault();
+      const input = document.getElementById('storyReplyInput');
+      if (!input.value.trim()) return;
+      input.value = '';
+      closeStoryViewer();
+      showToast('Reply sent!', 'bg-emerald-400');
+    }
+
+    function renderMembersDirectory() {
+      const container = document.getElementById('membersDirectoryGrid');
+      if (!container) return;
+      const list = appState.membersDirectory.filter((m) => matchesActiveChapter(m.chapter));
+      container.innerHTML = list.map((m) => `
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-extrabold text-zinc-950 text-xs shrink-0">
+              ${escapeHtml(m.initials)}
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-white truncate">${escapeHtml(m.name)}</p>
+              <p class="text-[10px] text-emerald-400 font-semibold truncate">${m.chapter} &bull; ${escapeHtml(m.role)}</p>
+            </div>
+          </div>
+          ${renderFollowButton(m.handle, m.name, true)}
+        </div>
+      `).join('');
+    }
+
+    function renderProfile() {
+      const u = appState.user;
+      document.getElementById('composerAvatar').textContent = u.initials;
+      document.getElementById('profileMainAvatar').textContent = u.initials;
+      document.getElementById('profileDisplayName').textContent = u.name;
+      document.getElementById('profileDisplayHandle').textContent = `${u.handle} • ${appState.activeChapter === 'ALL' ? 'National GH' : appState.activeChapter + ' Chapter'}`;
+      document.getElementById('profileDisplayBio').textContent = u.bio;
+      document.getElementById('editNameInput').value = u.name;
+      document.getElementById('editHandleInput').value = u.handle;
+      document.getElementById('editBioInput').value = u.bio;
+    }
+
+    function saveUserProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('editNameInput').value.trim() || 'You (BNUT Member)';
+      const handle = document.getElementById('editHandleInput').value.trim() || '@bnut_member';
+      const bio = document.getElementById('editBioInput').value.trim() || '';
+      const initials = name.split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2) || 'YO';
+      appState.user = { ...appState.user, name, handle: handle.startsWith('@') ? handle : '@' + handle, bio, initials };
+      saveState();
+      renderProfile();
+      showToast('Profile saved!', 'bg-emerald-400');
+    }
+
+    function openTermsModal() { document.getElementById('termsModal').classList.remove('hidden'); }
+    function closeTermsModal() { document.getElementById('termsModal').classList.add('hidden'); }
+
+    function getCurrentTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function renderAll() {
+      populateChapterSelects();
+      renderProfile();
+      renderStories();
+      renderReels();
+      renderSocialFeed();
+      setChatCategory(appState.chatCategory);
+      renderGroupList();
+      renderActiveChat();
+      renderLiveRoom();
+      renderMeetings();
+      renderMarketplace();
+      renderJobsBoard();
+      renderMembersDirectory();
+      updateBadgesAndCounts();
+      switchTab(appState.activeTab || 'reels');
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
