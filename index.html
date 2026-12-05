@@ -7,23 +7,22 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <meta name="theme-color" content="#10b981" />
+  <meta name="theme-color" content="#0b1120" />
   <style>
     :root {
-      --bg-base: #060913;
-      --bg-surface: #0d1424;
-      --bg-card: #121c31;
-      --bg-elevated: #192642;
+      --bg-app: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #151f36;
+      --bg-soft: #1e293b;
       --border: rgba(255, 255, 255, 0.12);
+      --fb-blue: #1877f2;
+      --tt-pink: #fe2c55;
+      --tt-cyan: #25f4ee;
       --emerald: #10b981;
-      --emerald-dark: #059669;
       --gold: #f59e0b;
       --live-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --tap-min: 54px;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * {
@@ -35,1141 +34,1044 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.12), transparent 40%),
-        linear-gradient(180deg, #060913 0%, #091020 55%, #060913 100%);
-      color: var(--text-main);
+      background: var(--bg-app);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 96px;
+      padding-bottom: 90px;
+      overflow-x: hidden;
     }
 
-    .app-shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px;
+    .fb-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar {
+    .fb-top-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(13, 20, 36, 0.94);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 10px 12px 6px;
+      gap: 6px;
     }
 
-    .brand-group {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand-logo {
-      width: 56px;
-      height: 56px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--emerald);
-      background: #060913;
+      background: #070b14;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 1.18rem;
-      font-weight: 800;
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
     }
 
-    .brand-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
+    .top-icon-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .btn {
-      min-height: var(--tap-min);
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 700;
+    .install-pill-btn {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #160e02;
+      font-size: 0.84rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 1.15rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      border-color: transparent;
-      color: #04130d;
+    .account-chip {
+      height: 42px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      max-width: 125px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      border-color: transparent;
-      color: #160e02;
+    .fb-nav-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 6px 0;
     }
 
-    .btn-live {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      border-color: transparent;
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      min-height: 46px;
-      padding: 9px 14px;
-      font-size: 0.92rem;
-    }
-
-    .control-bar {
+    .fb-tab {
+      min-height: 50px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .fb-tab .ico { font-size: 1.35rem; line-height: 1; }
+    .fb-tab.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+
+    .main-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 12px;
+    }
+
+    .install-banner {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
 
-    .control-field {
+    .campus-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    label {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      min-height: var(--tap-min);
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #080d1a;
-      color: var(--text-main);
-      font-size: 1rem;
-      font-family: inherit;
-    }
-
-    .control-field select,
-    .item-header select {
-      width: auto;
-      min-width: 195px;
-    }
-
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .nav-btn {
-      min-height: 58px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
       background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .campus-bar select {
+      flex: 1;
+      min-height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.96rem;
       font-weight: 700;
-      cursor: pointer;
+      outline: none;
+    }
+
+    .campus-bar select option,
+    .campus-bar select optgroup,
+    select.form-select option,
+    select.form-select optgroup {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .live-sync-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .fb-composer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .fb-composer-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--fb-blue), var(--emerald));
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .nav-btn.active {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--bg-card);
+    .mind-pill {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
+      background: var(--bg-soft);
+      color: #cbd5e1;
+      text-align: left;
+      padding: 0 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fb-composer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .quick-action-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .stories-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .stories-row::-webkit-scrollbar { display: none; }
+
+    .story-card {
+      width: 118px;
+      height: 185px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+    }
+
+    .story-card.create-reel-card {
+      background: linear-gradient(160deg, rgba(254, 44, 85, 0.28), rgba(37, 244, 238, 0.16));
+      border-color: rgba(254, 44, 85, 0.55);
+    }
+
+    .story-plus {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--tt-pink);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .post-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .campus-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      margin-top: 2px;
+    }
+
+    .post-body {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-footer-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .reel-card {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .status-pill {
-      display: inline-flex;
+    .reel-media-box {
+      width: 100%;
+      min-height: 340px;
+      max-height: 520px;
+      background: radial-gradient(circle at center, #1e293b, #050811);
+      display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      justify-content: center;
     }
 
-    /* LIVE Video Styling */
+    .reel-media-box video,
+    .reel-media-box img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-overlay-info {
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(5,8,17,0.85), #0b1120);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .market-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .market-thumb {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+
+    .market-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .market-preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .market-info { padding: 10px; }
+
+    .market-price {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+
+    .market-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: var(--live-red);
-      color: #ffffff;
-      font-size: 0.85rem;
+      color: #fff;
+      font-size: 0.8rem;
       font-weight: 900;
       text-transform: uppercase;
     }
 
     .live-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #ffffff;
-      animation: pulseLive 1.2s infinite;
+      background: #fff;
+      animation: blink 1.1s infinite;
     }
 
-    @keyframes pulseLive {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
-    .live-mode-switcher {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .mode-card {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      border: 2px solid var(--border);
-      background: var(--bg-surface);
-      cursor: pointer;
-      text-align: left;
-      color: var(--text-main);
-    }
-
-    .mode-card.selected {
-      border-color: var(--live-red);
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .video-stage {
+    .live-stage {
       position: relative;
       width: 100%;
-      min-height: 290px;
-      max-height: 460px;
-      border-radius: var(--radius-lg);
+      height: 320px;
+      border-radius: 18px;
       overflow: hidden;
       background: #040711;
-      border: 2px solid rgba(239, 68, 68, 0.45);
+      border: 2px solid rgba(239, 68, 68, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 12px 0;
     }
 
-    video#liveVideoEl {
+    .live-stage video {
       width: 100%;
       height: 100%;
-      max-height: 460px;
       object-fit: cover;
     }
 
-    .video-overlay-top {
+    .live-hud {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      gap: 6px;
       justify-content: space-between;
-      gap: 8px;
-      pointer-events: none;
+      z-index: 2;
     }
 
-    .video-mode-tag {
-      background: rgba(6, 9, 19, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .video-placeholder {
+    .live-placeholder-box {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 24px;
-      max-width: 440px;
+      padding: 16px;
+      max-width: 90%;
     }
 
-    .video-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .item-box {
-      background: var(--bg-surface);
+    .btn {
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-    }
-
-    .item-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .chapter-tag {
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-    }
-
-    .price-tag {
+      background: var(--bg-soft);
+      color: var(--text);
       font-size: 1rem;
-      font-weight: 900;
-      color: #6ee7b7;
-    }
-
-    .chat-box {
-      max-height: 340px;
-      overflow-y: auto;
-      display: grid;
-      gap: 10px;
-      padding: 12px;
-      background: #070c18;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-bottom: 12px;
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 12, 0.84);
-      display: none;
+      font-weight: 800;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
+      gap: 8px;
+      cursor: pointer;
       width: 100%;
-      max-width: 470px;
+    }
+
+    .btn-fb { background: var(--fb-blue); border-color: transparent; color: #fff; }
+    .btn-tt { background: var(--tt-pink); border-color: transparent; color: #fff; }
+    .btn-emerald { background: var(--emerald); border-color: transparent; color: #04130d; }
+    .btn-gold { background: var(--gold); border-color: transparent; color: #160e02; }
+
+    input, textarea, select.form-select {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #080d1a;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    textarea { min-height: 92px; }
+
+    .tt-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      background: rgba(7, 11, 20, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 60;
+      padding: 0 4px;
+    }
+
+    .tt-nav-btn {
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .tt-nav-btn.active { color: #ffffff; }
+    .tt-nav-btn .ico { font-size: 1.4rem; }
+
+    .tt-create-btn {
+      width: 58px;
+      height: 42px;
+      margin: 0 auto;
+      border-radius: 13px;
+      border: none;
+      background: #ffffff;
+      color: #070b14;
+      font-size: 1.7rem;
+      font-weight: 900;
+      box-shadow: -4px 0 0 var(--tt-cyan), 4px 0 0 var(--tt-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 12, 0.85);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 16px 26px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cam-preview {
+      width: 100%;
+      height: 270px;
+      border-radius: 16px;
+      background: #040711;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .install-step-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      line-height: 1.55;
     }
 
-    .auth-mode-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    footer {
-      margin-top: 24px;
-      padding: 16px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand-group">
-        <img src="./logo.png" alt="BNUT Official Emblem" class="brand-logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">BNUT National Hub</div>
-          <div class="brand-sub">Birifor National Union of Tertiary Students • Ghana</div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <span id="userBadge" class="status-pill">Not Signed In</span>
-        <button type="button" class="btn btn-primary btn-sm" id="openAuthBtn">🔐 Login / Create Account</button>
-        <button type="button" class="btn btn-sm" id="logoutBtn" style="display:none;">Sign Out</button>
-      </div>
-    </header>
 
-    <!-- Chapter & Sync Strip -->
-    <section class="control-bar">
-      <div class="control-field">
-        <label for="chapterSelect" style="margin-bottom:0;">🏛️ Chapter:</label>
-        <select id="chapterSelect">
-          <option value="ALL">All Ghana Chapters (National)</option>
-          <option value="STU">Sunyani Technical University (STU)</option>
-          <option value="UENR">University of Energy and Natural Resources (UENR)</option>
-          <option value="KNUST">KNUST</option>
-          <option value="UG">University of Ghana (UG)</option>
-          <option value="UCC">University of Cape Coast (UCC)</option>
-          <option value="UDS">University for Development Studies (UDS)</option>
-          <option value="OTHER">Other Tertiary Institution</option>
-        </select>
+  <header class="fb-header">
+    <div class="fb-top-row">
+      <div class="brand-left">
+        <img src="./logo.png" alt="BNUT" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="brand-wordmark">BNUT</span>
       </div>
-      <div class="header-actions">
-        <span id="syncStatus" class="muted">Connecting to MySQL...</span>
-        <button type="button" class="btn btn-sm" id="refreshAllBtn">🔄 Refresh All</button>
+      <div class="top-icon-actions">
+        <button type="button" class="install-pill-btn" data-action="install">📲 Install</button>
+        <button type="button" class="circle-btn" data-action="open-create" title="Create">➕</button>
+        <button type="button" class="account-chip" id="topAuthBtn" data-action="open-login">👤 Sign In</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs" aria-label="Main BNUT Sections">
-      <button type="button" class="nav-btn active" data-tab="liveTab">🔴 LIVE Video</button>
-      <button type="button" class="nav-btn" data-tab="feedTab">📰 Union Feed</button>
-      <button type="button" class="nav-btn" data-tab="reelsTab">🎬 Reels</button>
-      <button type="button" class="nav-btn" data-tab="chatTab">💬 Group Chat</button>
-      <button type="button" class="nav-btn" data-tab="marketTab">🛒 Marketplace</button>
-      <button type="button" class="nav-btn" data-tab="jobsTab">💼 Jobs &amp; NSS</button>
+    <nav class="fb-nav-strip" aria-label="Primary Sections">
+      <button type="button" class="fb-tab active" data-panel="homePanel"><span class="ico">🏠</span><span>Home</span></button>
+      <button type="button" class="fb-tab" data-panel="reelsPanel"><span class="ico">🎬</span><span>Reels</span></button>
+      <button type="button" class="fb-tab" data-panel="livePanel"><span class="ico">🔴</span><span>LIVE</span></button>
+      <button type="button" class="fb-tab" data-panel="marketPanel"><span class="ico">🏪</span><span>Market</span></button>
+      <button type="button" class="fb-tab" data-panel="jobsPanel"><span class="ico">💼</span><span>Jobs/NSS</span></button>
     </nav>
+  </header>
 
-    <!-- 1. LIVE VIDEO TAB -->
-    <section id="liveTab" class="panel active">
-      <div class="card">
-        <span class="live-badge"><span class="live-dot"></span> LIVE VIDEO</span>
-        <h2 class="card-title" style="margin-top: 8px;">BNUT Live Video — Meetings Live &amp; Personal Live</h2>
-        <p class="muted">Pick <strong>MEETINGS LIVE</strong> for union meetings or <strong>PERSONAL LIVE</strong> for individual broadcasts.</p>
+  <main class="main-wrap">
+    <div class="install-banner" id="installBannerBox">
+      <div>
+        <strong>📲 Install BNUT App on Phone</strong><br/>
+        <span class="muted">Add to your home screen for quick full-screen access.</span>
+      </div>
+      <button type="button" class="btn btn-gold" data-action="install" style="width:auto; min-height:42px; padding:0 14px; font-size:0.88rem; flex-shrink:0;">Install</button>
+    </div>
 
-        <div class="live-mode-switcher">
-          <button type="button" class="mode-card selected" id="modeMeetingBtn" data-mode="MEETINGS LIVE">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <strong>🏛️ MEETINGS LIVE</strong>
-              <span class="live-badge">LIVE</span>
-            </div>
-            <p class="muted">Union assemblies, executives, chapter meetings, and group discussions.</p>
-          </button>
+    <div class="campus-bar">
+      <span class="live-sync-dot" id="liveSyncDot" title="Live Sync"></span>
+      <select id="campusFilterSelect" aria-label="Select Campus">
+        <option value="ALL">🇬🇭 Everyone — All Tertiary Institutions in Ghana</option>
 
-          <button type="button" class="mode-card" id="modePersonalBtn" data-mode="PERSONAL LIVE">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <strong>🎥 PERSONAL LIVE</strong>
-              <span class="live-badge">LIVE</span>
-            </div>
-            <p class="muted">Personal video check-in, campus moments, or individual live room.</p>
-          </button>
+        <optgroup label="Public Universities">
+          <option value="UG">University of Ghana (UG), Legon</option>
+          <option value="KNUST">Kwame Nkrumah University of Science & Technology (KNUST)</option>
+          <option value="UCC">University of Cape Coast (UCC)</option>
+          <option value="UEW">University of Education, Winneba (UEW)</option>
+          <option value="UDS">University for Development Studies (UDS), Tamale</option>
+          <option value="UENR">University of Energy and Natural Resources (UENR), Sunyani</option>
+          <option value="UHAS">University of Health and Allied Sciences (UHAS), Ho</option>
+          <option value="UMaT">University of Mines and Technology (UMaT), Tarkwa</option>
+          <option value="UPSA">University of Professional Studies, Accra (UPSA)</option>
+          <option value="GIMPA">Ghana Institute of Management and Public Administration (GIMPA)</option>
+          <option value="CKT-UTAS">C. K. Tedam University of Technology and Applied Sciences (CKT-UTAS), Navrongo</option>
+          <option value="SDD-UBIDS">Simon Diedong Dombo University of Business & Integrated Development Studies (SDD-UBIDS), Wa</option>
+          <option value="AAMUSTED">Akenten Appiah-Menka University of Skills Training & Entrepreneurial Development (AAMUSTED)</option>
+          <option value="UESD">University of Environment and Sustainable Development (UESD), Somanya</option>
+          <option value="UNIMAC">University of Media, Arts and Communication (UniMAC)</option>
+          <option value="GCTU">Ghana Communication Technology University (GCTU)</option>
+          <option value="RMU">Regional Maritime University (RMU), Nungua</option>
+        </optgroup>
+
+        <optgroup label="Technical Universities">
+          <option value="STU">Sunyani Technical University (STU)</option>
+          <option value="ATU">Accra Technical University (ATU)</option>
+          <option value="KsTU">Kumasi Technical University (KsTU)</option>
+          <option value="TTU">Takoradi Technical University (TTU)</option>
+          <option value="HTU">Ho Technical University (HTU)</option>
+          <option value="KTU">Koforidua Technical University (KTU)</option>
+          <option value="TaTU">Tamale Technical University (TaTU)</option>
+          <option value="BTU">Bolgatanga Technical University (BTU)</option>
+          <option value="WTU">Dr. Hilla Limann Technical University (Wa Technical University)</option>
+          <option value="CCTU">Cape Coast Technical University (CCTU)</option>
+        </optgroup>
+
+        <optgroup label="Private Universities & University Colleges">
+          <option value="CUG">Catholic University of Ghana (CUG), Fiapre-Sunyani</option>
+          <option value="ASHESI">Ashesi University, Berekuso</option>
+          <option value="CENTRAL">Central University, Miotso</option>
+          <option value="VVU">Valley View University (VVU), Oyibi / Techiman</option>
+          <option value="METHODIST">Methodist University Ghana, Dansoman / Wenchi</option>
+          <option value="PRESBY">Presbyterian University, Ghana (Abetifi / Akuapem / Asante Akyem)</option>
+          <option value="PENTECOST">Pentecost University, Sowutuom</option>
+          <option value="CSUC">Christian Service University (CSUC), Kumasi</option>
+          <option value="GCUC">Garden City University College (GCUC), Kenyase-Kumasi</option>
+          <option value="ALL-NATIONS">All Nations University (ANU), Koforidua</option>
+          <option value="WIUC">Wisconsin International University College, Accra / Kumasi</option>
+          <option value="REGENT">Regent University College of Science & Technology</option>
+          <option value="LANCASTER">Lancaster University Ghana, Accra</option>
+          <option value="WEBSTER">Webster University Ghana, Accra</option>
+          <option value="ACADEMIC-CITY">Academic City University College, Haatso</option>
+          <option value="BLUECREST">BlueCrest University College, Accra</option>
+          <option value="IPMC">IPMC University College</option>
+          <option value="NIIT">OpenLabs (NIIT) Ghana</option>
+          <option value="ISLAMIC-UC">Islamic University College, Ghana (IUCG)</option>
+          <option value="BAPTIST-UC">Ghana Baptist University College (GBUC), Kumasi</option>
+          <option value="ANGLICAN-UC">Anglican University College of Technology (ANGUTECH), Nkoranza</option>
+          <option value="EVANGELICAL-PRESBY">Evangelical Presbyterian University College (EPUC), Ho</option>
+          <option value="DATA-LINK">Data Link Institute of Business and Technology, Tema</option>
+          <option value="MOUNTCREST">MountCrest University College</option>
+          <option value="KAAF">KAAF University College, Gomoa Fetteh</option>
+          <option value="MARANATHA">Maranatha University College</option>
+          <option value="SPIRITAN">Spiritan University College, Ejisu</option>
+          <option value="ST-MARGARET">St. Margaret University College</option>
+          <option value="ZENITH">Zenith University College, La-Accra</option>
+          <option value="KNUTSFORD">Knutsford University College, East Legon</option>
+          <option value="DOMINION">Dominion University College, Spintex</option>
+          <option value="JAYEE">Jayee University College, McCarthy Hill</option>
+          <option value="RADFORD">Radford University College, East Legon</option>
+          <option value="HERITAGE">Heritage Christian University College, Amasaman</option>
+          <option value="KINGS">Kings University College, Aplaku</option>
+          <option value="MARSHALLS">Marshalls University College, Accra</option>
+          <option value="PAN-AFRICAN">Pan African Christian University College, Winneba</option>
+          <option value="UNIVERSITY-COLLEGE-AGRI">University College of Agriculture & Environmental Studies (UCAES), Bunso</option>
+          <option value="WEST-END">West End University College, Ngleshie Amanfro</option>
+          <option value="CHRIST-APOSTOLIC">Christ Apostolic University College (CAUC), Kwadaso</option>
+          <option value="AFRICAN-UC-COMM">African University College of Communications (AUCC), Adabraka</option>
+          <option value="GHANA-CHRISTIAN">Ghana Christian University College, Amrahia</option>
+          <option value="DELIVERANCE">Perez University College, Gomoa Pomadze</option>
+        </optgroup>
+
+        <optgroup label="Colleges of Education (All 46 Public & Private Teacher Training Colleges)">
+          <option value="BAGABAGA-COE">Bagabaga College of Education, Tamale</option>
+          <option value="TAMALE-COE">Tamale College of Education (TACE)</option>
+          <option value="TUMU-COE">Tumu College of Education</option>
+          <option value="NJA-COE">Nusrat Jahan Ahmadiyya College of Education, Wa</option>
+          <option value="MCCOY-COE">McCoy College of Education, Nadowli</option>
+          <option value="GBEWAA-COE">Gbewaa College of Education, Pusiga</option>
+          <option value="ST-JOHN-BOSCO-COE">St. John Bosco's College of Education, Navrongo</option>
+          <option value="E-P-BIMBILLA-COE">E. P. College of Education, Bimbilla</option>
+          <option value="GAMBAGA-COE">Gambaga College of Education</option>
+          <option value="ST-VINCENT-COE">St. Vincent College of Education, Yendi</option>
+          <option value="AL-FARUQ-COE">Al-Faruq College of Education, Wenchi</option>
+          <option value="BEREKUM-COE">Berekum College of Education</option>
+          <option value="ST-AMBROSE-COE">St. Ambrose College of Education, Dormaa Akwamu</option>
+          <option value="ATEBUBU-COE">Atebubu College of Education</option>
+          <option value="WESLEY-COE">Wesley College of Education (WESCO), Kumasi</option>
+          <option value="ST-LOUIS-COE">St. Louis College of Education, Kumasi</option>
+          <option value="AKROKERRI-COE">Akrokerri College of Education</option>
+          <option value="MAMPONG-TECH-COE">Mampong Technical College of Education (MAMTECH)</option>
+          <option value="ST-MONICA-COE">St. Monica's College of Education, Asante Mampong</option>
+          <option value="OFFINSO-COE">Offinso College of Education</option>
+          <option value="AGOGO-PRESBY-COE">Agogo Presbyterian Women's College of Education</option>
+          <option value="ST-JOSEPH-BECHEM-COE">St. Joseph's College of Education, Bechem</option>
+          <option value="OLA-COE">OLA College of Education, Cape Coast</option>
+          <option value="KOMENDA-COE">Komenda College of Education</option>
+          <option value="FOSCO-COE">Foso College of Education (FOSCO), Assin Foso</option>
+          <option value="HOLY-CHILD-COE">Holy Child College of Education, Takoradi</option>
+          <option value="ENCHI-COE">Enchi College of Education</option>
+          <option value="WIAWSO-COE">Wiawso College of Education, Sefwi Wiawso</option>
+          <option value="BIA-LAMPLIGHTER-COE">Bia Lamplighter College of Education, Sefwi Debiso</option>
+          <option value="PRESBY-AKROPONG-COE">Presbyterian College of Education (PCE), Akropong-Akuapem</option>
+          <option value="PRESBY-WOMEN-ABURI-COE">Presbyterian Women's College of Education, Aburi</option>
+          <option value="MOUNT-MARY-COE">Mount Mary College of Education (MOMACO), Somanya</option>
+          <option value="SDA-ASOKORE-COE">Seventh-Day Adventist College of Education, Asokore-Koforidua</option>
+          <option value="KIBI-PRESBY-COE">Kibi Presbyterian College of Education</option>
+          <option value="ABETIFI-PRESBY-COE">Abetifi Presbyterian College of Education</option>
+          <option value="ACCRA-COE">Accra College of Education (ACCE)</option>
+          <option value="ADA-COE">Ada College of Education</option>
+          <option value="PEKI-COE">Peki College of Education (GOVCO)</option>
+          <option value="E-P-AMEDZOFE-COE">E. P. College of Education (AMECO), Amedzofe</option>
+          <option value="ST-FRANCIS-HOHOE-COE">St. Francis College of Education (FRANCO), Hohoe</option>
+          <option value="ST-TERESA-HOHOE-COE">St. Teresa's College of Education (TERESCO), Hohoe</option>
+          <option value="AKATSI-COE">Akatsi College of Education (AKATSICO)</option>
+          <option value="JASIKAN-COE">Jasikan College of Education (JASICO)</option>
+          <option value="DAMBAI-COE">Dambai College of Education (DACE)</option>
+          <option value="METHODIST-COE">Methodist College of Education, Akyem Oda</option>
+          <option value="SAVIOUR-COE">Saviour College of Education, Osiem</option>
+          <option value="OTHER-COE">Other College of Education</option>
+        </optgroup>
+
+        <optgroup label="Nursing, Midwifery & Health Training Colleges (All Regions)">
+          <option value="SUNYANI-NMTC">Sunyani Nursing & Midwifery Training College</option>
+          <option value="BEREKUM-NMTC">Holy Family Nursing & Midwifery Training College, Berekum</option>
+          <option value="TECHIMAN-NMTC">Holy Family Nursing & Midwifery Training College, Techiman</option>
+          <option value="DORMAA-NMTC">Presbyterian Nursing & Midwifery Training College, Dormaa Ahenkro</option>
+          <option value="SAMPA-NMTC">Sampa Nursing & Midwifery Training College</option>
+          <option value="SEIKWA-NMTC">Seikwa Nursing & Midwifery Training College</option>
+          <option value="GOASO-NMTC">Goaso Nursing & Midwifery Training College</option>
+          <option value="DADIESOABA-NMTC">Dadiesoaba Nursing & Midwifery Training College</option>
+          <option value="KINTAMPO-COH">College of Health and Well-Being (CoHK), Kintampo</option>
+          <option value="WA-NMTC">Wa Nursing & Midwifery Training College</option>
+          <option value="JIRAPA-NMTC">Jirapa Nursing & Midwifery Training College</option>
+          <option value="LAWRA-NMTC">Lawra Nursing & Midwifery Training College</option>
+          <option value="NANDOM-NMTC">Nandom Midwifery Training College</option>
+          <option value="TUMU-NMTC">Tumu Nursing & Midwifery Training College</option>
+          <option value="TAMALE-NMTC">Tamale Nursing & Midwifery Training College</option>
+          <option value="YENDI-COH">College of Health Sciences, Yendi</option>
+          <option value="DAMONGO-NMTC">Damongo Nursing & Midwifery Training College</option>
+          <option value="NALERIGU-NMTC">College of Nursing & Midwifery, Nalerigu</option>
+          <option value="BOLGA-NMTC">Bolgatanga Nursing & Midwifery Training College</option>
+          <option value="ZEBILLA-NMTC">Zebilla Nursing & Midwifery Training College</option>
+          <option value="BAWKU-NMTC">Presbyterian Nursing & Midwifery Training College, Bawku</option>
+          <option value="NAVRONGO-CHNTC">Community Health Nurses' Training College, Navrongo</option>
+          <option value="KUMASI-NMTC">Kumasi Nursing & Midwifery Training College (KATH)</option>
+          <option value="MAMPONG-NMTC">Mampong Nursing & Midwifery Training College</option>
+          <option value="AGOGO-NMTC">Presbyterian Nursing & Midwifery Training College, Agogo</option>
+          <option value="KOKOFU-NMTC">Kokofu Nursing & Midwifery Training College</option>
+          <option value="TEPA-NMTC">Tepa Nursing & Midwifery Training College</option>
+          <option value="OFFINSO-NMTC">St. Patrick's Nursing & Midwifery Training College, Offinso</option>
+          <option value="FOMENA-CHNTC">Community Health Nurses' Training College, Fomena</option>
+          <option value="KORLE-BU-NMTC">Korle-Bu Nursing & Midwifery Training College, Accra</option>
+          <option value="37-MILITARY-NMTC">37 Military Hospital Nursing & Midwifery Training College</option>
+          <option value="PANTANG-NMTC">Pantang Nursing & Midwifery Training College</option>
+          <option value="RIDGE-NMTC">Greater Accra Regional Hospital (Ridge) NMTC</option>
+          <option value="CAPE-COAST-NMTC">Cape Coast Nursing & Midwifery Training College</option>
+          <option value="ANKAFUL-NMTC">Ankaful Psychiatric Nursing Training College</option>
+          <option value="WINNEBA-CHNTC">Community Health Nurses' Training College, Winneba</option>
+          <option value="TWIFO-PRASO-NMTC">Twifo Praso Nursing & Midwifery Training College</option>
+          <option value="SEKONDI-NMTC">Sekondi Nursing & Midwifery Training College</option>
+          <option value="TARKWA-NMTC">Tarkwa Midwifery Training College</option>
+          <option value="ASANTA-NMTC">St. Martin de Porres NMTC, Eikwe / Asanta</option>
+          <option value="SEFWI-WIAWSO-NMTC">Sefwi Wiawso Nursing & Midwifery Training College</option>
+          <option value="KOFORIDUA-NMTC">Koforidua Nursing & Midwifery Training College</option>
+          <option value="ATIBIE-NMTC">Atibie Nursing & Midwifery Training College</option>
+          <option value="ODA-CHNTC">Community Health Nurses' Training College, Akyem Oda</option>
+          <option value="HO-NMTC">Ho Nursing & Midwifery Training College</option>
+          <option value="HOHOE-MTC">Hohoe Midwifery Training College</option>
+          <option value="KETA-NMTC">Keta Nursing & Midwifery Training College</option>
+          <option value="KPANDO-NMTC">Margaret Marquart Catholic NMTC, Kpando</option>
+          <option value="KRACHI-NMTC">Kete-Krachi Nursing & Midwifery Training College</option>
+          <option value="OTHER-NMTC">Other Nursing / Midwifery / Health Training Institution</option>
+        </optgroup>
+
+        <optgroup label="Specialized Institutes & Professional Bodies">
+          <option value="GSL">Ghana School of Law (Makola / Legon / Kumasi)</option>
+          <option value="GIJ">Ghana Institute of Journalism (UniMAC-IJ)</option>
+          <option value="NAFTI">National Film and Television Institute (UniMAC-IFT)</option>
+          <option value="GIL">Ghana Institute of Languages (UniMAC-IL)</option>
+          <option value="ICAG">Institute of Chartered Accountants, Ghana (ICAG)</option>
+          <option value="CIB">Chartered Institute of Bankers, Ghana (CIB)</option>
+          <option value="GIMPA-LAW">GIMPA Faculty of Law</option>
+          <option value="GHANA-TELECOM">Ghana-India Kofi Annan Centre of Excellence in ICT (AITI-KACE)</option>
+          <option value="KUMASI-POLY-VET">Animal Health & Production College, Pong-Tamale</option>
+          <option value="KWAHU-AGRI">Kwadaso Agricultural College, Kumasi</option>
+          <option value="OHAWU-AGRI">Ohawu Agricultural College, Abor</option>
+          <option value="EJURA-AGRI">Ejura Agricultural College</option>
+          <option value="DAMONGO-AGRI">Damongo Agricultural College</option>
+          <option value="SUNYANI-FORESTRY">College of Renewable Natural Resources (Forestry), Sunyani</option>
+        </optgroup>
+
+        <option value="OTHER">Other Tertiary / Post-Secondary Institution</option>
+      </select>
+    </div>
+
+    <!-- HOME -->
+    <section id="homePanel" class="panel active">
+      <div class="fb-composer-card">
+        <div class="fb-composer-top">
+          <div class="avatar-circle" id="composerAvatar">BN</div>
+          <button type="button" class="mind-pill" data-action="open-post">What's on your mind? Share with BNUT...</button>
         </div>
-
-        <div class="video-stage">
-          <video id="liveVideoEl" autoplay playsinline muted></video>
-          <div class="video-overlay-top">
-            <span class="live-badge"><span class="live-dot"></span> <span id="overlayLiveType">LIVE • MEETINGS LIVE</span></span>
-            <span id="overlayRoomTitle" class="video-mode-tag">Room: BNUT National Assembly</span>
-          </div>
-          <div id="videoPlaceholder" class="video-placeholder">
-            <span class="live-badge"><span class="live-dot"></span> LIVE</span>
-            <h3 style="margin: 10px 0 6px;">Camera Is Off</h3>
-            <p class="muted">Tap <strong>Start LIVE Camera</strong> to turn on your video so members can see you.</p>
-          </div>
+        <div class="fb-composer-actions">
+          <button type="button" class="quick-action-btn" data-action="quick-live">🔴 Go LIVE</button>
+          <button type="button" class="quick-action-btn" data-action="open-reel">🎬 Camera Reel</button>
+          <button type="button" class="quick-action-btn" data-action="open-sell">🏪 Sell Item</button>
         </div>
+      </div>
 
-        <div class="form-grid">
+      <div class="stories-row" id="homeStoriesStrip">
+        <button type="button" class="story-card create-reel-card" data-action="open-reel">
+          <div class="story-plus">+</div>
           <div>
-            <label for="liveRoomInput">LIVE Room Title</label>
-            <input type="text" id="liveRoomInput" value="BNUT National Assembly" placeholder="Enter LIVE session title..." />
+            <strong>Create Reel</strong>
+            <div style="font-size:0.75rem; opacity:0.85;">Use Camera</div>
+          </div>
+        </button>
+      </div>
+
+      <div id="homeFeedList">
+        <p class="muted" style="text-align:center; padding:20px;">Loading posts...</p>
+      </div>
+    </section>
+
+    <!-- REELS -->
+    <section id="reelsPanel" class="panel">
+      <button type="button" class="btn btn-tt" data-action="open-reel" style="margin-bottom:12px;">🎥 Record / Post Reel with Camera</button>
+      <div id="reelsFeedList">
+        <p class="muted" style="text-align:center; padding:20px;">Loading reels...</p>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section id="livePanel" class="panel">
+      <div class="post-card">
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <button type="button" class="btn btn-tt" data-action="live-mode-meeting" style="min-height:48px;">🏛️ Meetings LIVE</button>
+          <button type="button" class="btn" data-action="live-mode-personal" style="min-height:48px;">🎥 Personal LIVE</button>
+        </div>
+
+        <div class="live-stage">
+          <video id="liveCamEl" autoplay playsinline muted></video>
+          <div class="live-hud">
+            <span class="live-badge"><span class="live-dot"></span> <span id="hudModeLabel">LIVE • MEETINGS LIVE</span></span>
+            <span class="campus-pill" id="hudRoomLabel">National Assembly</span>
+          </div>
+          <div class="live-placeholder-box" id="livePlaceholderBox">
+            <span class="live-badge"><span class="live-dot"></span> LIVE READY</span>
+            <h3 style="margin:10px 0 6px;">Camera Off</h3>
+            <p class="muted">Tap <strong>Start LIVE Camera</strong> below.</p>
           </div>
         </div>
 
-        <div class="video-controls">
-          <button type="button" class="btn btn-live" id="startLiveCameraBtn">🔴 Start LIVE Camera</button>
-          <button type="button" class="btn" id="switchCameraBtn">🔁 Switch Camera</button>
-          <button type="button" class="btn" id="toggleMuteBtn">🎤 Mute Mic</button>
-          <button type="button" class="btn btn-gold" id="announceLiveBtn">📢 Post LIVE Alert</button>
-          <button type="button" class="btn" id="stopLiveCameraBtn">⏹️ Stop LIVE</button>
+        <input type="text" id="liveTitleInput" value="BNUT National Assembly" placeholder="Enter LIVE title..." />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-tt" data-action="live-start">🔴 Start LIVE Camera</button>
+          <button type="button" class="btn" data-action="live-flip">🔁 Flip Camera</button>
+          <button type="button" class="btn" id="btnMuteLive" data-action="live-mute">🎤 Mute Mic</button>
+          <button type="button" class="btn btn-gold" data-action="live-announce">📢 Notify Feed</button>
         </div>
+        <button type="button" class="btn" data-action="live-stop" style="margin-top:8px;">⏹️ End LIVE</button>
       </div>
     </section>
 
-    <!-- 2. UNION FEED TAB -->
-    <section id="feedTab" class="panel">
-      <div class="card">
-        <h2 class="card-title">Share a Union Post or Announcement</h2>
-        <div class="form-grid">
-          <textarea id="postContentInput" placeholder="Write an update or announcement for BNUT members..."></textarea>
-          <button type="button" class="btn btn-primary" id="publishPostBtn">📤 Publish Post</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="card-title">Recent Posts</h3>
-        <div id="postsList" class="stack" style="margin-top: 12px;">
-          <p class="muted">Loading posts...</p>
-        </div>
+    <!-- MARKETPLACE -->
+    <section id="marketPanel" class="panel">
+      <button type="button" class="btn btn-emerald" data-action="open-sell" style="margin-bottom:12px;">📷 Sell an Item with Photo</button>
+      <div class="market-grid" id="marketGridList">
+        <p class="muted">Loading marketplace...</p>
       </div>
     </section>
 
-    <!-- 3. REELS TAB -->
-    <section id="reelsTab" class="panel">
-      <div class="card">
-        <h2 class="card-title">🎬 Add a Reel</h2>
-        <div class="form-grid">
-          <input type="text" id="reelCaptionInput" placeholder="Reel caption (e.g., Campus fellowship & cultural day)" />
-          <input type="url" id="reelMediaInput" placeholder="Optional video or photo URL (https://...)" />
-          <button type="button" class="btn btn-gold" id="publishReelBtn">🎬 + Post Reel</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="card-title">BNUT Reels</h3>
-        <div id="reelsList" class="stack" style="margin-top: 12px;">
-          <p class="muted">Loading reels...</p>
-        </div>
+    <!-- JOBS & NSS -->
+    <section id="jobsPanel" class="panel">
+      <button type="button" class="btn btn-gold" data-action="open-job" style="margin-bottom:12px;">➕ Post NSS, Internship, or Job</button>
+      <div id="jobsFeedList">
+        <p class="muted" style="text-align:center; padding:20px;">Loading jobs & NSS...</p>
       </div>
     </section>
 
-    <!-- 4. GROUP CHAT TAB -->
-    <section id="chatTab" class="panel">
-      <div class="card">
-        <div class="item-header">
-          <div>
-            <h2 class="card-title">💬 Group Chat</h2>
-            <p class="muted">Choose a room and send messages to members.</p>
-          </div>
-          <select id="chatGroupSelect">
-            <option value="official_union">Official Union Hall</option>
-            <option value="fun_hub">Fun &amp; Culture Hub</option>
-            <option value="jobs_nss">Jobs &amp; NSS Chat</option>
-            <option value="marketplace">Marketplace Chat</option>
-          </select>
-        </div>
-        <div id="chatMessagesBox" class="chat-box">
+    <!-- CHATS -->
+    <section id="chatPanel" class="panel">
+      <div class="post-card">
+        <select id="chatRoomSelect" class="form-select">
+          <option value="official_union">🏛️ Official Union Hall</option>
+          <option value="fun_hub">🎉 BNUTS Fun & Culture Hub</option>
+          <option value="nursing_teachers">🩺📚 Nursing & Teacher Trainees</option>
+          <option value="jobs_nss">💼 NSS & Career Support</option>
+        </select>
+
+        <div id="chatScrollBox" style="max-height:360px; overflow-y:auto; display:grid; gap:8px; margin-bottom:10px; padding:8px; background:#070b14; border-radius:14px;">
           <p class="muted">Loading messages...</p>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <input type="text" id="chatMessageInput" placeholder="Type your message..." style="flex:1; min-width:220px;" />
-          <button type="button" class="btn btn-primary" id="sendChatBtn">📨 Send</button>
+
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chatInput" placeholder="Write a message..." style="margin-bottom:0;" />
+          <button type="button" class="btn btn-fb" data-action="send-chat" style="width:auto; min-width:92px;">Send</button>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- 5. MARKETPLACE TAB -->
-    <section id="marketTab" class="panel">
-      <div class="card">
-        <h2 class="card-title">🛒 Post an Item for Sale (GH₵)</h2>
-        <div class="form-grid">
-          <input type="text" id="marketTitleInput" placeholder="Item name (e.g., Campus Jersey, Laptop, Textbooks)" />
-          <input type="number" step="0.01" min="1" id="marketPriceInput" placeholder="Price in GH₵ (e.g., 120)" />
-          <input type="tel" id="marketPhoneInput" placeholder="Seller WhatsApp / Phone (e.g., 0240000000)" />
-          <textarea id="marketDescInput" placeholder="Item condition, pickup location, or delivery details..."></textarea>
-          <button type="button" class="btn btn-primary" id="publishMarketBtn">🛒 List Item in Marketplace</button>
-        </div>
+  <nav class="tt-bottom-bar" aria-label="Bottom Bar">
+    <button type="button" class="tt-nav-btn active" data-panel="homePanel"><span class="ico">🏠</span><span>Home</span></button>
+    <button type="button" class="tt-nav-btn" data-panel="reelsPanel"><span class="ico">🎬</span><span>Reels</span></button>
+    <button type="button" class="tt-create-btn" data-action="open-create" aria-label="Create">+</button>
+    <button type="button" class="tt-nav-btn" data-panel="chatPanel"><span class="ico">💬</span><span>Chats</span></button>
+    <button type="button" class="tt-nav-btn" data-action="open-login"><span class="ico">👤</span><span>Profile</span></button>
+  </nav>
+
+  <!-- INSTALL SHEET -->
+  <div class="sheet-backdrop" id="installSheet">
+    <div class="sheet-box">
+      <div class="sheet-header">
+        <h3>📲 Install BNUT App</h3>
+        <button type="button" class="circle-btn" data-close="installSheet">✕</button>
       </div>
-      <div class="card">
-        <h3 class="card-title">Marketplace Listings</h3>
-        <div id="marketList" class="stack" style="margin-top: 12px;">
-          <p class="muted">Loading marketplace items...</p>
-        </div>
+      <div class="install-step-box">
+        <strong>🍎 iPhone / iPad (Safari):</strong>
+        <ol style="margin-left:20px; margin-top:6px;">
+          <li>Open this page in <strong>Safari</strong> (tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>).</li>
+        </ol>
       </div>
-    </section>
-
-    <!-- 6. JOBS & NSS TAB -->
-    <section id="jobsTab" class="panel">
-      <div class="card">
-        <h2 class="card-title">💼 Post an NSS Placement, Internship, or Job</h2>
-        <div class="form-grid">
-          <input type="text" id="jobTitleInput" placeholder="Role title (e.g., NSS Teaching Assistant, Junior Web Dev)" />
-          <select id="jobCategoryInput" style="width:100%;">
-            <option value="NSS Placement">NSS Placement</option>
-            <option value="Internship">Internship</option>
-            <option value="Part-Time Job">Part-Time Job</option>
-            <option value="Full-Time Job">Full-Time Job</option>
-          </select>
-          <input type="text" id="jobLocationInput" placeholder="Location / Region (e.g., Sunyani, Accra, Remote)" />
-          <textarea id="jobDetailsInput" placeholder="Requirements, allowance/salary info, and how to apply..."></textarea>
-          <button type="button" class="btn btn-gold" id="publishJobBtn">💼 Post Job / NSS Opportunity</button>
-        </div>
+      <div class="install-step-box">
+        <strong>🤖 Android (Chrome):</strong>
+        <ol style="margin-left:20px; margin-top:6px;">
+          <li>If inside WhatsApp, tap <strong>⋮ → Open in Chrome</strong> first, then tap <strong>⋮ → Install app</strong>.</li>
+        </ol>
       </div>
-      <div class="card">
-        <h3 class="card-title">Available Jobs &amp; NSS Opportunities</h3>
-        <div id="jobsList" class="stack" style="margin-top: 12px;">
-          <p class="muted">Loading jobs...</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <strong>BNUT</strong> — Birifor National Union of Tertiary Students • Developed by <strong>Enoch Digital Solutions (Sopultey)</strong>
-    </footer>
-  </div>
-
-  <!-- Account Login / Create Account Modal -->
-  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-card">
-      <h2 id="authModalTitle" class="card-title">BNUT Member Account</h2>
-      <p class="muted" style="margin-bottom:12px;">Sign in to an existing account or create a new account.</p>
-
-      <div class="auth-mode-row">
-        <button type="button" class="btn btn-primary btn-sm" id="switchLoginModeBtn">🔑 Sign In</button>
-        <button type="button" class="btn btn-sm" id="switchRegisterModeBtn">✨ Create Account</button>
-      </div>
-
-      <div class="form-grid">
-        <div id="authNameWrap" style="display:none;">
-          <label for="authNameInput">Full Name</label>
-          <input type="text" id="authNameInput" placeholder="Your full name" />
-        </div>
-
-        <div>
-          <label for="authPhoneInput">Phone Number</label>
-          <input type="tel" id="authPhoneInput" placeholder="e.g., 0240000000" />
-        </div>
-
-        <div>
-          <label for="authPasswordInput">Password or 4+ Digit PIN</label>
-          <input type="password" id="authPasswordInput" placeholder="Enter password or PIN" />
-        </div>
-
-        <div id="authChapterWrap" style="display:none;">
-          <label for="authChapterInput">Campus Chapter</label>
-          <select id="authChapterInput" style="width:100%;">
-            <option value="ALL">All Ghana Chapters</option>
-            <option value="STU">STU</option>
-            <option value="UENR">UENR</option>
-            <option value="KNUST">KNUST</option>
-            <option value="UG">UG</option>
-            <option value="UCC">UCC</option>
-            <option value="UDS">UDS</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:6px;">
-          <button type="button" class="btn btn-primary" id="submitAuthBtn" style="flex:1;">🔑 Sign In</button>
-          <button type="button" class="btn" id="closeAuthBtn">Close</button>
-        </div>
-      </div>
+      <button type="button" class="btn btn-emerald" data-close="installSheet">Done</button>
     </div>
   </div>
 
-  <script>
-    // =========================================================================
-    // REPLACE WITH YOUR ACTUAL INFINITYFREE PHP API FOLDER URL (NO TRAILING SLASH)
-    // =========================================================================
-    const API_BASE = "https://enochdigitalsolutions.infinityfree.io/bnut-api";
-
-    const USER_STORAGE_KEY = "bnut_account_v1";
-    let currentUser = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "null");
-    let authMode = "login"; // "login" or "register"
-    let activeLiveMode = "MEETINGS LIVE";
-    let mediaStream = null;
-    let facingMode = "user";
-    let micMuted = false;
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getSelectedChapter() {
-      return document.getElementById("chapterSelect").value || "ALL";
-    }
-
-    function requireAccount(actionLabel) {
-      if (!currentUser || !currentUser.full_name) {
-        alert(`Please sign in or create an account first to ${actionLabel}.`);
-        openAuthModal("login");
-        return false;
-      }
-      return true;
-    }
-
-    function updateAuthUI() {
-      const badge = document.getElementById("userBadge");
-      const logoutBtn = document.getElementById("logoutBtn");
-      if (currentUser && currentUser.full_name) {
-        badge.textContent = `👤 ${currentUser.full_name} (${currentUser.chapter || "ALL"})`;
-        logoutBtn.style.display = "inline-flex";
-        if (!document.getElementById("marketPhoneInput").value && currentUser.phone) {
-          document.getElementById("marketPhoneInput").value = currentUser.phone;
-        }
-      } else {
-        badge.textContent = "Not Signed In";
-        logoutBtn.style.display = "none";
-      }
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isRegister = mode === "register";
-      document.getElementById("authNameWrap").style.display = isRegister ? "block" : "none";
-      document.getElementById("authChapterWrap").style.display = isRegister ? "block" : "none";
-      document.getElementById("switchLoginModeBtn").classList.toggle("btn-primary", !isRegister);
-      document.getElementById("switchRegisterModeBtn").classList.toggle("btn-primary", isRegister);
-      document.getElementById("submitAuthBtn").textContent = isRegister ? "✨ Create Account" : "🔑 Sign In";
-    }
-
-    function openAuthModal(mode = "login") {
-      setAuthMode(mode);
-      document.getElementById("authModal").classList.add("open");
-    }
-
-    document.getElementById("openAuthBtn").addEventListener("click", () => openAuthModal("login"));
-    document.getElementById("closeAuthBtn").addEventListener("click", () => {
-      document.getElementById("authModal").classList.remove("open");
-    });
-    document.getElementById("switchLoginModeBtn").addEventListener("click", () => setAuthMode("login"));
-    document.getElementById("switchRegisterModeBtn").addEventListener("click", () => setAuthMode("register"));
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUser = null;
-      localStorage.removeItem(USER_STORAGE_KEY);
-      updateAuthUI();
-    });
-
-    document.getElementById("submitAuthBtn").addEventListener("click", async () => {
-      const full_name = document.getElementById("authNameInput").value.trim();
-      const phone = document.getElementById("authPhoneInput").value.trim();
-      const password = document.getElementById("authPasswordInput").value;
-      const chapter = document.getElementById("authChapterInput").value;
-
-      try {
-        const res = await fetch(`${API_BASE}/auth.php`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: authMode, full_name, phone, password, chapter })
-        });
-        const data = await res.json();
-        if (data.ok && data.user) {
-          currentUser = data.user;
-          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
-          document.getElementById("authPasswordInput").value = "";
-          document.getElementById("authModal").classList.remove("open");
-          updateAuthUI();
-          alert(`Welcome, ${currentUser.full_name}!`);
-        } else {
-          alert(data.error || "Authentication failed.");
-        }
-      } catch (err) {
-        alert("Could not connect to auth.php. Check your API_BASE URL.");
-      }
-    });
-
-    // Tabs
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    // LIVE Video
-    function setLiveMode(mode) {
-      activeLiveMode = mode;
-      document.getElementById("modeMeetingBtn").classList.toggle("selected", mode === "MEETINGS LIVE");
-      document.getElementById("modePersonalBtn").classList.toggle("selected", mode === "PERSONAL LIVE");
-      document.getElementById("overlayLiveType").textContent = mediaStream ? `ON AIR LIVE • ${mode}` : `LIVE • ${mode}`;
-      const roomInput = document.getElementById("liveRoomInput");
-      if (mode === "PERSONAL LIVE" && roomInput.value === "BNUT National Assembly") {
-        roomInput.value = `${currentUser ? currentUser.full_name : "Member"} — Personal LIVE`;
-      } else if (mode === "MEETINGS LIVE" && roomInput.value.endsWith("— Personal LIVE")) {
-        roomInput.value = "BNUT National Assembly";
-      }
-      document.getElementById("overlayRoomTitle").textContent = `Room: ${roomInput.value || mode}`;
-    }
-
-    document.getElementById("modeMeetingBtn").addEventListener("click", () => setLiveMode("MEETINGS LIVE"));
-    document.getElementById("modePersonalBtn").addEventListener("click", () => setLiveMode("PERSONAL LIVE"));
-    document.getElementById("liveRoomInput").addEventListener("input", (e) => {
-      document.getElementById("overlayRoomTitle").textContent = `Room: ${e.target.value.trim() || activeLiveMode}`;
-    });
-
-    async function startLiveCamera() {
-      try {
-        if (mediaStream) mediaStream.getTracks().forEach((t) => t.stop());
-        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: true });
-        document.getElementById("liveVideoEl").srcObject = mediaStream;
-        document.getElementById("videoPlaceholder").style.display = "none";
-        document.getElementById("overlayLiveType").textContent = `ON AIR LIVE • ${activeLiveMode}`;
-      } catch (err) {
-        alert("Please allow camera and microphone permission in your browser.");
-      }
-    }
-
-    function stopLiveCamera() {
-      if (mediaStream) {
-        mediaStream.getTracks().forEach((t) => t.stop());
-        mediaStream = null;
-      }
-      document.getElementById("liveVideoEl").srcObject = null;
-      document.getElementById("videoPlaceholder").style.display = "block";
-      document.getElementById("overlayLiveType").textContent = `LIVE • ${activeLiveMode}`;
-    }
-
-    document.getElementById("startLiveCameraBtn").addEventListener("click", startLiveCamera);
-    document.getElementById("stopLiveCameraBtn").addEventListener("click", stopLiveCamera);
-    document.getElementById("switchCameraBtn").addEventListener("click", () => {
-      facingMode = facingMode === "user" ? "environment" : "user";
-      if (mediaStream) startLiveCamera();
-    });
-    document.getElementById("toggleMuteBtn").addEventListener("click", (e) => {
-      micMuted = !micMuted;
-      if (mediaStream) mediaStream.getAudioTracks().forEach((t) => { t.enabled = !micMuted; });
-      e.target.textContent = micMuted ? "🔇 Unmute Mic" : "🎤 Mute Mic";
-    });
-
-    // Feed Posts
-    async function loadPosts() {
-      const box = document.getElementById("postsList");
-      try {
-        const res = await fetch(`${API_BASE}/posts.php?chapter=${encodeURIComponent(getSelectedChapter())}`);
-        const data = await res.json();
-        document.getElementById("syncStatus").textContent = "MySQL Connected";
-        const rows = data.posts || [];
-        box.innerHTML = rows.length ? rows.map((p) => `
-          <div class="item-box">
-            <div class="item-header">
-              <strong>${escapeHtml(p.author_name)}</strong>
-              <span class="chapter-tag">${escapeHtml(p.chapter)}</span>
-            </div>
-            <p>${escapeHtml(p.content)}</p>
-          </div>
-        `).join("") : `<p class="muted">No posts yet.</p>`;
-      } catch (err) {
-        document.getElementById("syncStatus").textContent = "Check API_BASE";
-        box.innerHTML = `<p class="muted">Unable to load posts.</p>`;
-      }
-    }
-
-    async function publishPost(overrideText) {
-      if (!requireAccount("publish a post")) return;
-      const content = (overrideText || document.getElementById("postContentInput").value).trim();
-      if (!content) {
-        alert("Please write your post first.");
-        return;
-      }
-      const res = await fetch(`${API_BASE}/posts.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          author_name: currentUser.full_name,
-          chapter: getSelectedChapter(),
-          content
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        if (!overrideText) document.getElementById("postContentInput").value = "";
-        await loadPosts();
-      } else {
-        alert(data.error || "Failed to publish post.");
-      }
-    }
-
-    document.getElementById("publishPostBtn").addEventListener("click", () => publishPost());
-    document.getElementById("announceLiveBtn").addEventListener("click", () => {
-      const room = document.getElementById("liveRoomInput").value.trim() || activeLiveMode;
-      publishPost(`🔴 LIVE NOW (${activeLiveMode}): ${room} — Open BNUT LIVE Video!`);
-    });
-
-    // Reels
-    async function loadReels() {
-      const box = document.getElementById("reelsList");
-      try {
-        const res = await fetch(`${API_BASE}/reels.php?chapter=${encodeURIComponent(getSelectedChapter())}`);
-        const data = await res.json();
-        const rows = data.reels || [];
-        box.innerHTML = rows.length ? rows.map((r) => `
-          <div class="item-box">
-            <div class="item-header">
-              <strong>🎬 ${escapeHtml(r.author_name)}</strong>
-              <span class="chapter-tag">${escapeHtml(r.chapter)}</span>
-            </div>
-            <p style="margin-bottom:6px;">${escapeHtml(r.caption)}</p>
-            ${r.media_url ? `<a href="${escapeHtml(r.media_url)}" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; font-weight:700;">Open Reel Media ↗</a>` : ""}
-          </div>
-        `).join("") : `<p class="muted">No reels yet.</p>`;
-      } catch (err) {
-        box.innerHTML = `<p class="muted">Unable to load reels.</p>`;
-      }
-    }
-
-    document.getElementById("publishReelBtn").addEventListener("click", async () => {
-      if (!requireAccount("post a reel")) return;
-      const caption = document.getElementById("reelCaptionInput").value.trim();
-      const media_url = document.getElementById("reelMediaInput").value.trim();
-      if (!caption) {
-        alert("Please add a reel caption.");
-        return;
-      }
-      const res = await fetch(`${API_BASE}/reels.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          author_name: currentUser.full_name,
-          chapter: getSelectedChapter(),
-          caption,
-          media_url
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        document.getElementById("reelCaptionInput").value = "";
-        document.getElementById("reelMediaInput").value = "";
-        await loadReels();
-      } else {
-        alert(data.error || "Failed to post reel.");
-      }
-    });
-
-    // Group Chat
-    async function loadChat() {
-      const box = document.getElementById("chatMessagesBox");
-      const group_key = document.getElementById("chatGroupSelect").value;
-      try {
-        const res = await fetch(`${API_BASE}/chat.php?group_key=${encodeURIComponent(group_key)}`);
-        const data = await res.json();
-        const rows = data.messages || [];
-        box.innerHTML = rows.length ? rows.map((m) => `
-          <div class="item-box" style="padding:10px 12px;">
-            <div class="item-header" style="margin-bottom:4px;">
-              <strong>${escapeHtml(m.sender_name)}</strong>
-              <span class="chapter-tag">${escapeHtml(m.chapter)}</span>
-            </div>
-            <p>${escapeHtml(m.message_text)}</p>
-          </div>
-        `).join("") : `<p class="muted">No messages in this room yet.</p>`;
-        box.scrollTop = box.scrollHeight;
-      } catch (err) {
-        box.innerHTML = `<p class="muted">Unable to load chat.</p>`;
-      }
-    }
-
-    document.getElementById("sendChatBtn").addEventListener("click", async () => {
-      if (!requireAccount("send a chat message")) return;
-      const input = document.getElementById("chatMessageInput");
-      const message_text = input.value.trim();
-      if (!message_text) return;
-      const res = await fetch(`${API_BASE}/chat.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          group_key: document.getElementById("chatGroupSelect").value,
-          sender_name: currentUser.full_name,
-          chapter: getSelectedChapter(),
-          message_text
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        input.value = "";
-        await loadChat();
-      } else {
-        alert(data.error || "Message not sent.");
-      }
-    });
-
-    // Marketplace
-    async function loadMarket() {
-      const box = document.getElementById("marketList");
-      try {
-        const res = await fetch(`${API_BASE}/market.php?chapter=${encodeURIComponent(getSelectedChapter())}`);
-        const data = await res.json();
-        const rows = data.items || [];
-        box.innerHTML = rows.length ? rows.map((it) => `
-          <div class="item-box">
-            <div class="item-header">
-              <strong>${escapeHtml(it.title)}</strong>
-              <span class="price-tag">GH₵ ${Number(it.price_ghs).toFixed(2)}</span>
-            </div>
-            <p style="margin-bottom:6px;">${escapeHtml(it.description)}</p>
-            <p class="muted">Seller: ${escapeHtml(it.seller_name)} • Contact: ${escapeHtml(it.phone || "N/A")} • <span class="chapter-tag">${escapeHtml(it.chapter)}</span></p>
-          </div>
-        `).join("") : `<p class="muted">No marketplace items yet.</p>`;
-      } catch (err) {
-        box.innerHTML = `<p class="muted">Unable to load marketplace.</p>`;
-      }
-    }
-
-    document.getElementById("publishMarketBtn").addEventListener("click", async () => {
-      if (!requireAccount("post an item to Marketplace")) return;
-      const title = document.getElementById("marketTitleInput").value.trim();
-      const price_ghs = document.getElementById("marketPriceInput").value;
-      const phone = document.getElementById("marketPhoneInput").value.trim() || currentUser.phone || "";
-      const description = document.getElementById("marketDescInput").value.trim();
-
-      const res = await fetch(`${API_BASE}/market.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          seller_name: currentUser.full_name,
-          phone,
-          chapter: getSelectedChapter(),
-          title,
-          price_ghs,
-          description
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        document.getElementById("marketTitleInput").value = "";
-        document.getElementById("marketPriceInput").value = "";
-        document.getElementById("marketDescInput").value = "";
-        await loadMarket();
-      } else {
-        alert(data.error || "Could not list item.");
-      }
-    });
-
-    // Jobs & NSS
-    async function loadJobs() {
-      const box = document.getElementById("jobsList");
-      try {
-        const res = await fetch(`${API_BASE}/jobs.php?chapter=${encodeURIComponent(getSelectedChapter())}`);
-        const data = await res.json();
-        const rows = data.jobs || [];
-        box.innerHTML = rows.length ? rows.map((j) => `
-          <div class="item-box">
-            <div class="item-header">
-              <strong>${escapeHtml(j.title)}</strong>
-              <span class="chapter-tag">${escapeHtml(j.category)}</span>
-            </div>
-            <p style="margin-bottom:6px;">${escapeHtml(j.details)}</p>
-            <p class="muted">Location: ${escapeHtml(j.location_info)} • Posted by: ${escapeHtml(j.posted_by)} • Chapter: ${escapeHtml(j.chapter)}</p>
-          </div>
-        `).join("") : `<p class="muted">No jobs or NSS opportunities posted yet.</p>`;
-      } catch (err) {
-        box.innerHTML = `<p class="muted">Unable to load jobs.</p>`;
-      }
-    }
-
-    document.getElementById("publishJobBtn").addEventListener("click", async () => {
-      if (!requireAccount("post a job or NSS opportunity")) return;
-      const title = document.getElementById("jobTitleInput").value.trim();
-      const category = document.getElementById("jobCategoryInput").value;
-      const location_info = document.getElementById("jobLocationInput").value.trim() || "Ghana";
-      const details = document.getElementById("jobDetailsInput").value.trim();
-
-      const res = await fetch(`${API_BASE}/jobs.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          posted_by: currentUser.full_name,
-          chapter: getSelectedChapter(),
-          title,
-          category,
-          location_info,
-          details
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        document.getElementById("jobTitleInput").value = "";
-        document.getElementById("jobLocationInput").value = "";
-        document.getElementById("jobDetailsInput").value = "";
-        await loadJobs();
-      } else {
-        alert(data.error || "Could not post opportunity.");
-      }
-    });
-
-    function syncAllSections() {
-      loadPosts();
-      loadReels();
-      loadChat();
-      loadMarket();
-      loadJobs();
-    }
-
-    document.getElementById("chatGroupSelect").addEventListener("change", loadChat);
-    document.getElementById("chapterSelect").addEventListener("change", syncAllSections);
-    document.getElementById("refreshAllBtn").addEventListener("click", syncAllSections);
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
-    updateAuthUI();
-    syncAllSections();
-  </script>
-</body>
-</html>
+  <!-- CREATE MENU SHEET -->
+  <div class="sheet-backdrop" id="createMenuSheet">
+    <div class="sheet-box">
+      <div class="sheet-header">
+        <h3>Create on BNUT</h3>
+        <button type="button" class="circle-btn" data-close="createMenuSheet">✕</button>
+      </div>
+      <div style="display:grid; gap:10px;">
+        <button type="button" class="btn btn-tt" data-action="menu-reel">🎥 Record Reel with Camera</button>
+        <button type="button" class="btn btn-fb" data-action="menu-post">📝 Write a Feed Post</button>
+        <button type="button" class="btn btn-emerald" data-action="menu-sell">📷 Sell Item with Photo</button>
+        <button type="button" class="btn btn-gold" data-action="menu-job">💼 Post NSS / Job</button>
+      </div>
+    </div>
+  </div>
